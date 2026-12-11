@@ -2106,6 +2106,10 @@
 
                 <div class="u-row">
                   <div class="u-field">
+                    <label for="fEmail">Email *</label>
+                    <input id="fEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+                  </div>
+                  <div class="u-field">
                     <label for="fCity">City</label>
                     <select id="fCity">
                       <option value="Scottsdale, AZ">Scottsdale</option>
@@ -2121,21 +2125,17 @@
                       <option value="Cave Creek, AZ">Cave Creek</option>
                     </select>
                   </div>
-                  <div class="u-field">
-                    <label for="fVehicle">Vehicle (optional)</label>
-                    <input id="fVehicle" type="text" placeholder="e.g. 2024 4Runner, F-150" />
-                  </div>
                 </div>
 
-                <details class="opt-addr" style="margin-bottom: 12px;">
-                  <summary style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: var(--copper); cursor: pointer;">
-                    + Add driveway street address (optional)
-                  </summary>
-                  <div class="u-field" style="margin-top: 4px;">
-                    <label for="fAddress">Street address or cross streets</label>
-                    <input id="fAddress" type="text" autocomplete="street-address" placeholder="Street address or cross streets" />
-                  </div>
-                </details>
+                <div class="u-field" style="margin-bottom: 14px;">
+                  <label for="fVehicle" id="fVehicleLabel">Vehicle *</label>
+                  <input id="fVehicle" type="text" required placeholder="2015 Ford F-150" />
+                </div>
+
+                <div class="u-field" style="margin-bottom: 14px;">
+                  <label for="fAddress" id="fAddressLabel">Driveway street address *</label>
+                  <input id="fAddress" type="text" autocomplete="street-address" required placeholder="Street address" />
+                </div>
 
                 <button type="submit" class="btn btn-orange submit-btn-full" id="btnBookSubmit">
                   Book Driveway Time ($0 Today)
@@ -2785,6 +2785,31 @@
         e.target.value = d.length < 4 ? d : d.length < 7 ? "(" + d.slice(0, 3) + ") " + d.slice(3) : "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
       });
 
+      /* Auto-detect vehicle size as customer types (disabled in Fleet mode) */
+      function detectVehicleSize(raw) {
+        const v = String(raw || "").toLowerCase();
+        if (!v.trim()) return null;
+        if (/\b(tahoe|suburban|yukon|escalade|expedition|navigator|sequoia|armada|wagoneer|traverse|acadia|enclave|atlas|palisade|telluride|odyssey|sienna|pacifica|carnival|sprinter|transit|promaster|r1s|f-?250|f-?350|f-?450|2500|3500|super\s*duty|excursion|hummer|qx80|gls|x7|model\s*x|durango|minivan|3[- ]?row|crew\s*cab)\b/i.test(v)) {
+          return "large_3row";
+        }
+        if (/\b(4runner|f-?150|tacoma|tundra|silverado|sierra|ram|ranger|colorado|canyon|maverick|ridgeline|bronco|wrangler|gladiator|cherokee|explorer|highlander|rav4|cr-?v|pilot|passport|macan|cayenne|model\s*y|r1t|cybertruck|q5|q7|q8|x3|x5|x6|rx\s*\d*|gx\s*\d*|lx\s*\d*|nx\s*\d*|santa\s*fe|tucson|outback|forester|ascent|crosstrek|rogue|murano|pathfinder|blazer|equinox|terrain|escape|edge|defender|discovery|range\s*rover|velar|evoque|g-?wagon|g63|g550|urus|dbx|cullinan|bentayga|truck|pickup|suv)\b/i.test(v)) {
+          return "suv_truck";
+        }
+        if (/\b(civic|accord|camry|corolla|prius|camaro|mustang|challenger|charger|corvette|911|cayman|boxster|taycan|panamera|model\s*3|model\s*s|3\s*series|330i|340i|m340i|m3|m4|m5|5\s*series|540i|a3|a4|a5|a6|s4|s5|rs5|c300|c43|c63|e350|e63|s580|is\s*\d*|es\s*\d*|elantra|sonata|jetta|golf|gti|miata|wrx|sti|brz|gr86|supra|altima|maxima|sentra|mazda3|mazda6|lucid|sedan|coupe|convertible)\b/i.test(v)) {
+          return "sedan";
+        }
+        return null;
+      }
+
+      $("#fVehicle").addEventListener("input", (e) => {
+        if (curService === "fleet") return;
+        const matched = detectVehicleSize(e.target.value);
+        if (matched && matched !== curSize) {
+          curSize = matched;
+          renderCalculator();
+        }
+      });
+
       const INCLUDED_BY_SERVICE = {
         interior: {
           heading: "Included in every interior detail:",
@@ -2876,6 +2901,23 @@
         $("#includedList").innerHTML = inc.items.map((txt) => (
           '<li><span class="inc-check" aria-hidden="true">&#10003;</span><span>' + txt + '</span></li>'
         )).join("");
+
+        const vLabel = $("#fVehicleLabel");
+        const vInput = $("#fVehicle");
+        const aLabel = $("#fAddressLabel");
+        if (vLabel && vInput && aLabel) {
+          if (curService === "fleet") {
+            vLabel.textContent = "Company name *";
+            vInput.placeholder = "Desert Ridge Plumbing";
+            vInput.setAttribute("autocomplete", "organization");
+            aLabel.textContent = "Yard or office street address *";
+          } else {
+            vLabel.textContent = "Vehicle *";
+            vInput.placeholder = "2015 Ford F-150";
+            vInput.removeAttribute("autocomplete");
+            aLabel.textContent = "Driveway street address *";
+          }
+        }
 
         const extBtn = $("#btnExterior");
         const planGroup = $("#planControlGroup");
@@ -3162,10 +3204,29 @@
         const status = $("#bookStatus");
         const name = $("#fName").value.trim();
         const phone = $("#fPhone").value.trim();
+        const email = $("#fEmail").value.trim();
         const vehicleMakeModel = $("#fVehicle").value.trim();
+        const address = $("#fAddress").value.trim();
         if (!name || phone.replace(/\D/g, "").length < 10) {
           status.className = "status-msg is-err";
           status.textContent = "Please enter your name and a 10-digit mobile number so we can text your confirmation.";
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          status.className = "status-msg is-err";
+          status.textContent = "Please enter a valid email address so we can send your booking confirmation and receipt.";
+          return;
+        }
+        if (!vehicleMakeModel) {
+          status.className = "status-msg is-err";
+          status.textContent = curService === "fleet"
+            ? "Please enter your company name for fleet scheduling."
+            : "Please enter your vehicle year, make, and model (e.g. 2015 Ford F-150).";
+          return;
+        }
+        if (!address) {
+          status.className = "status-msg is-err";
+          status.textContent = "Please enter your street address so our mobile van knows where to arrive.";
           return;
         }
         if (!selectedDate || !selectedSlotTime) {
@@ -3196,9 +3257,10 @@
               action: "create_booking",
               customerName: name,
               phone: phone,
+              email: email,
               vehicleMakeModel: vehicleMakeModel,
               city: $("#fCity").value,
-              address: $("#fAddress").value.trim() || ($("#fCity").value + " Driveway"),
+              address: address,
               bookingDate: selectedDate,
               slotTime: selectedSlotTime,
               slotWindow: $("#fSlot").value,

@@ -55,6 +55,18 @@
       "destination": "/api/plan"
     },
     {
+      "source": "/q/orangesky/:quoteId",
+      "destination": "/api/quote-page?quoteId=:quoteId"
+    },
+    {
+      "source": "/q/:quoteId",
+      "destination": "/api/quote-page?quoteId=:quoteId"
+    },
+    {
+      "source": "/api/public/quote/:clientId/:quoteId",
+      "destination": "/api/public-quote?clientId=:clientId&quoteId=:quoteId"
+    },
+    {
       "source": "/api/orangesky-calendar.ics",
       "destination": "/api/calendar-ics"
     }
