@@ -1,4 +1,4 @@
-const FALLBACK_QUOTES = {"OS-1020":{"id":"qtsbx-sbx_bk_101","quoteNumber":"OS-1020","customerName":"Marcus Vance","customerEmail":"","customerPhone":"(480) 555-0142","serviceTitle":"2024 Toyota 4Runner · Full Interior Detail","amountUsd":289,"depositUsd":0,"status":"SENT","notes":"Sat, Dec 12 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T16:00:00Z"},"OS-1021":{"id":"qtsbx-sbx_bk_102","quoteNumber":"OS-1021","customerName":"Devon Mercer","customerEmail":"","customerPhone":"(480) 555-0188","serviceTitle":"2024 Porsche 911 Carrera · 5-Year Ceramic Coating","amountUsd":899,"depositUsd":0,"status":"SENT","notes":"Mon, Dec 14 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T14:45:00Z"},"OS-1022":{"id":"qtsbx-sbx_bk_104","quoteNumber":"OS-1022","customerName":"Desert Air Mechanical","customerEmail":"","customerPhone":"(480) 555-0163","serviceTitle":"8 Ford Transit Service Vans · Monthly On-Site Fleet Wash (15% Volume Rate)","amountUsd":1160,"depositUsd":0,"status":"SENT","notes":"Tue, Dec 15 · 8:00 AM - 10:30 AM · On-site fleet rate","createdAt":"2026-12-10T12:55:00Z"},"OS-1023":{"id":"qtsbx-sbx_bk_103","quoteNumber":"OS-1023","customerName":"Rachel Foster","customerEmail":"","customerPhone":"(480) 555-0194","serviceTitle":"2023 Chevy Tahoe · Full Interior Detail · Bi-Monthly Plan · $80 Off","amountUsd":249,"depositUsd":0,"status":"PAID","notes":"Thu, Dec 10 · 10:30 AM - 1:00 PM · Paid in full after walk-around","createdAt":"2026-12-09T18:20:00Z"}};
+const FALLBACK_QUOTES = {"OS-1020":{"id":"qtsbx-sbx_bk_101","quoteNumber":"OS-1020","customerName":"Marcus Vance","customerEmail":"","customerPhone":"(480) 555-0142","serviceTitle":"2024 Toyota 4Runner · Full Interior Detail","amountUsd":289,"depositUsd":0,"status":"SENT","notes":"Sat, Dec 12 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T16:00:00Z"},"OS-1021":{"id":"qtsbx-sbx_bk_102","quoteNumber":"OS-1021","customerName":"Devon Mercer","customerEmail":"","customerPhone":"(480) 555-0188","serviceTitle":"2024 Porsche 911 Carrera · 5-Year Ceramic Coating","amountUsd":899,"depositUsd":0,"status":"SENT","notes":"Mon, Dec 14 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T14:45:00Z"},"OS-1022":{"id":"qtsbx-sbx_bk_104","quoteNumber":"OS-1022","customerName":"Desert Air Mechanical","customerEmail":"","customerPhone":"(480) 555-0163","serviceTitle":"8 Ford Transit Service Vans · Monthly On-Site Fleet Wash · 15% Volume Rate","amountUsd":1160,"depositUsd":0,"status":"SENT","notes":"Tue, Dec 15 · 8:00 AM - 10:30 AM · On-site fleet rate","createdAt":"2026-12-10T12:55:00Z"},"OS-1023":{"id":"qtsbx-sbx_bk_103","quoteNumber":"OS-1023","customerName":"Rachel Foster","customerEmail":"","customerPhone":"(480) 555-0194","serviceTitle":"2023 Chevy Tahoe · Full Interior Detail · Bi-Monthly Plan · $80 Off","amountUsd":249,"depositUsd":0,"status":"PAID","notes":"Thu, Dec 10 · 10:30 AM - 1:00 PM · Paid in full after walk-around","createdAt":"2026-12-09T18:20:00Z"}};
 
 function escHtml(raw) {
   return String(raw ?? "")
@@ -350,13 +350,13 @@ export default async function handler(req, res) {
             <input type="text" id="sigInput" required value="${escHtml(cleanCust)}" placeholder="Your full name"/>
           </div>
           <button type="submit" class="btn-primary" id="btnApprove">
-            ${baseAmtNum > 0 ? 'Lock In My Spot · $' + baseAmtNum.toLocaleString() + ' ($0 Due Today)' : 'Confirm On-Site Walkthrough'}
+            ${baseAmtNum > 0 ? 'Lock In My Spot · $' + baseAmtNum.toLocaleString() : 'Confirm On-Site Walkthrough'}
           </button>
           ${paymentUrl && isPayFocus && baseAmtNum > 0 ? '<a href="' + escHtml(paymentUrl) + '" target="_blank" rel="noreferrer" class="btn-dark" style="width:100%;">Pay Online Now</a>' : ''}
         </form>
 
         <div class="proof-foot">
-          5.0&#9733; Google Rating (37 Reviews) &middot; Call or text <a href="tel:+14804524139">(480) 452-4139</a>
+          5.0&#9733; &middot; 37 Google Reviews &middot; Call or text <a href="tel:+14804524139">(480) 452-4139</a>
         </div>
       </article>
     `}
@@ -399,7 +399,7 @@ export default async function handler(req, res) {
         return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
           encodeURIComponent("Orange Sky Detailing · " + q.serviceTitle) +
           "&dates=" + dates +
-          "&details=" + encodeURIComponent("Estimate " + q.quoteNumber + " ($" + total + " due after walk-around). Call/text (480) 452-4139.");
+          "&details=" + encodeURIComponent("Estimate " + q.quoteNumber + " · $" + total + " due after walk-around. Call/text (480) 452-4139.");
       }
 
       function render() {
@@ -409,7 +409,7 @@ export default async function handler(req, res) {
         if (totalDisp) totalDisp.textContent = total > 0 ? "$" + total.toLocaleString() : "Free Walkthrough";
         if (btnApprove) {
           btnApprove.textContent = total > 0
-            ? "Lock In My Spot · $" + total.toLocaleString() + " ($0 Due Today)"
+            ? "Lock In My Spot · $" + total.toLocaleString()
             : "Confirm On-Site Walkthrough";
         }
         const gcal = document.getElementById("gcalLink");
@@ -516,9 +516,9 @@ export default async function handler(req, res) {
             const title = document.getElementById("approvedTitle");
             if (title) title.textContent = "You're Locked In, " + (sig.split(" ")[0] || "there") + "!";
             const meta = document.getElementById("approvedMeta");
-            if (meta) meta.textContent = labelForIso(prefDate) + " · " + prefWin + " · " + (total > 0 ? "$" + total.toLocaleString() + " ($0 due today)" : "Confirmed");
+            if (meta) meta.textContent = labelForIso(prefDate) + " · " + prefWin + " · " + (total > 0 ? "$" + total.toLocaleString() + " · $0 due today" : "Confirmed");
             const payBtn = document.getElementById("payNowBtn");
-            if (payBtn) payBtn.textContent = "Pay Online ($" + total.toLocaleString() + ")";
+            if (payBtn) payBtn.textContent = "Pay Online · $" + total.toLocaleString();
             const gcal = document.getElementById("gcalLink");
             if (gcal) gcal.setAttribute("href", buildGcalHref(total));
             form.style.display = "none";

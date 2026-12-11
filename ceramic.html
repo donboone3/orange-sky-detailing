@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orange Sky Detailing | Ceramic Coating ('The Stack') &amp; Paint Correction</title>
-  <meta name="description" content="3-to-8 year Ceramic Coatings ('The Stack'), RUPES Paint Correction, and Wash/Clay/Seal packages across Scottsdale, Phoenix, Mesa &amp; Paradise Valley. Includes full iron decon, clay bar, and machine polish." />
+    <title>Orange Sky Detailing | Ceramic Coating &amp; Paint Correction</title>
+  <meta name="description" content="3-to-8 year Ceramic Coatings, RUPES Paint Correction, and Wash/Clay/Seal packages across Scottsdale, Phoenix, Mesa &amp; Paradise Valley. Includes full iron decon, clay bar, and machine polish." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -271,7 +271,7 @@
             <form id="ceramicForm">
               <div class="lbl-row">
                 <span>1. How Does Your Paint Look Today?</span>
-                <span id="diagRec" style="color:var(--accent-ink);">Recommended: 3-8 Yr Ceramic ('The Stack')</span>
+                <span id="diagRec" style="color:var(--accent-ink);">Recommended: 3-8 Yr Ceramic Coating</span>
               </div>
               <div class="grid-3" id="condGrid">
                 <button type="button" class="pick-btn" data-cond="new">
@@ -294,7 +294,7 @@
               <div class="lbl-row"><span>3. Pick Surface Package</span></div>
               <div class="grid-3" id="cPkgGrid"></div>
 
-              <div class="lbl-row"><span>4. Request Morning Bay or Shaded Garage Day ($0 Deposit)</span></div>
+              <div class="lbl-row"><span>4. Request Morning Bay or Shaded Garage Day</span></div>
               <div class="field-grid">
                 <div class="field">
                   <label for="cName">Your Name</label>
@@ -408,7 +408,7 @@
             </details>
             <details class="faq-item">
               <summary>How do I wash my car after Ceramic Coating is installed?</summary>
-              <div class="faq-body">Avoid brush tunnel washes, which grind desert grit back into clear coat. Most ceramic clients join our Monthly or Bi-Monthly Maintenance Plan ($100 or $80 off per visit) with optional Spot-Free Hand Wash so your coating stays spotless.</div>
+              <div class="faq-body">Avoid brush tunnel washes, which grind desert grit back into clear coat. Most ceramic clients join our Monthly or Bi-Monthly Maintenance Plan at $100 or $80 off per visit with optional Spot-Free Hand Wash so your coating stays spotless.</div>
             </details>
           </div>
         </div>
@@ -421,7 +421,7 @@
       <div class="footer-grid">
         <div>
           <img src="/images/contractors/orange-sky-detailing/fast/logo_trimmed.webp" alt="Orange Sky Detailing" height="42" style="width:auto; margin-bottom:10px;" />
-          <p style="margin:0 0 8px; font-size:0.9rem;">3-to-8 year Ceramic Coatings ('The Stack'), RUPES Machine Paint Correction, and Spot-Free Maintenance across Scottsdale, Paradise Valley, Phoenix &amp; East Valley.</p>
+          <p style="margin:0 0 8px; font-size:0.9rem;">3-to-8 year Ceramic Coatings, RUPES Machine Paint Correction, and Spot-Free Maintenance across Scottsdale, Paradise Valley, Phoenix &amp; East Valley.</p>
           <p style="margin:0; font-size:0.88rem; font-weight:700; color:#FFF;">Direct Line: <a href="tel:+14804524139">(480) 452-4139</a> &middot; info@orangeskydetailing.com</p>
         </div>
         <div>
@@ -507,7 +507,7 @@
           const c = b.dataset.cond;
           if (c === "new") { selPkg = "wash_clay_seal"; $("#diagRec").textContent = "Recommended: Wash/Clay/Seal or Ceramic"; }
           else if (c === "swirls") { selPkg = "paint_correction"; $("#diagRec").textContent = "Recommended: Paint Correction or Ceramic"; }
-          else { selPkg = "ceramic_coating"; $("#diagRec").textContent = "Recommended: 3-8 Yr Ceramic ('The Stack')"; }
+          else { selPkg = "ceramic_coating"; $("#diagRec").textContent = "Recommended: 3-8 Yr Ceramic Coating"; }
           render();
         });
       });
@@ -598,7 +598,7 @@
           const gcalHref = data.googleCalendarUrl || "/";
           const icsHref = data.icsDownloadUrl || ("/api/orangesky-calendar.ics?bookingId=" + encodeURIComponent(data.booking.id || ""));
           openCModal(
-            "Ceramic Date Reserved ($0 Due Today)",
+            "Ceramic Date Reserved",
             `<div style="padding:12px; border-radius:8px; background:var(--ok-bg); color:var(--ok-ink); border:1px solid var(--ok-border); font-size:0.86rem; font-weight:700; margin-bottom:12px;">
               Confirmed: ${data.booking.slotWindow} for ${data.booking.vehicleLabel} &middot; ${data.booking.offerSummary} ($${data.booking.visitPriceUsd.toLocaleString()}).
             </div>
@@ -632,7 +632,7 @@
               .slice(0, 8);
             if (openMornings.length > 0 && $("#cSlot")) {
               $("#cSlot").innerHTML = openMornings.map((day) => {
-                const label = day.shortLabel + " \u00B7 8:00 AM Full-Prep Slot (" + day.slots[0].openCount + " open)";
+                const label = day.shortLabel + " \u00B7 8:00 AM Full-Prep Slot \u00B7 " + day.slots[0].openCount + " open";
                 return `<option value="${day.shortLabel} \u00B7 8:00 AM - 10:30 AM" data-date="${day.date}" data-time="08:00">${label}</option>`;
               }).join("");
             }

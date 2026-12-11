@@ -65,7 +65,7 @@ function buildFallbackState() {
       highTicket: {
         wash_clay_seal: { label: "Wash, Clay & Seal", sedan: 249, suv_truck: 289, large_3row: 329 },
         paint_correction: { label: "Paint Correction", sedan: 499, suv_truck: 599, large_3row: 699 },
-        ceramic_coating: { label: "3-8 Yr Ceramic ('The Stack')", sedan: 899, suv_truck: 1099, large_3row: 1299 },
+        ceramic_coating: { label: "3-8 Yr Ceramic Coating", sedan: 899, suv_truck: 1099, large_3row: 1299 },
       },
       fleetDiscounts: { tier_5_14: 15, tier_15_50: 22 },
     },
@@ -166,7 +166,7 @@ export default async function handler(req, res) {
         city: String(parsedBody.city || "Scottsdale, AZ"),
         vehicleLabel: String(parsedBody.vehicleMakeModel || "Vehicle"),
         offerSummary: "Mobile Detailing Reservation",
-        planLabel: String(parsedBody.planKey || "Monthly Plan ($100 Off)"),
+        planLabel: String(parsedBody.planKey || "Monthly Plan · $100 Off"),
         visitPriceUsd: 189,
         slotWindow: String(parsedBody.slotWindow || "Tomorrow 8:00 AM - 10:30 AM"),
         bookingDate: String(parsedBody.bookingDate || ""),

@@ -2330,7 +2330,7 @@
           <div class="menu-row">
             <h3 class="menu-title">Paint Correction &amp; Ceramic Coating</h3>
             <p class="menu-desc">
-              Single and two-stage RUPES machine polishing to take out car-wash swirl marks and oxidation, topped with a 3-to-8 year ceramic coating ('The Stack') on paint, trim, and wheels.
+              Single and two-stage RUPES machine polishing to take out car-wash swirl marks and oxidation, topped with a 3-to-8 year ceramic coating on paint, trim, and wheels.
             </p>
             <div class="menu-right">
               <span class="menu-price">Polish $499+ / Ceramic $899+</span>
@@ -2673,7 +2673,7 @@
           <div class="footer-bottom">
             <span>&copy; 2026 Orange Sky Detailing. Founded by Adam Schumacher.</span>
             <span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-              <span>5.0 Google Rated (37 Reviews) &middot; A+ BBB Accredited &middot; Greater Phoenix, AZ</span>
+              <span>5.0 Google Rated &middot; 37 Reviews &middot; A+ BBB Accredited &middot; Greater Phoenix, AZ</span>
               <button type="button" class="footer-legal-btn" id="btnFooterPrivacy">Privacy &amp; SMS Terms</button>
             </span>
           </div>
@@ -2960,7 +2960,7 @@
         ],
         fleet: [
           "On-site washing & interiors at your yard or office",
-          "15% off (5 to 14 units) or 22% off (15+ units)",
+          "15% off for 5 to 14 units, 22% off for 15+ units",
           "100-gal spot-free DI water & power onboard",
           "On-site fleet quote & itemized digital invoice"
         ]
@@ -3217,7 +3217,7 @@
                   : 0;
             if (curExt === "wash_wax") {
               $("#savingsAnchor").textContent = activePlan.disc > 0
-                ? "Interior + Exterior Plan \u00B7 Saves $" + annualSave.toLocaleString() + "/yr ($" + activePlan.disc + " off/visit) \u00B7 $0 due today."
+                ? "Interior + Exterior Plan \u00B7 Saves $" + annualSave.toLocaleString() + "/yr \u00B7 $" + activePlan.disc + " off/visit \u00B7 $0 due today."
                 : "Interior + Wash & Wax \u00B7 $0 due today \u00B7 Save $" + mDisc + "/visit on Every 1 mo.";
             } else {
               $("#savingsAnchor").textContent = activePlan.disc > 0
@@ -3302,8 +3302,8 @@
           $("#fleetRateTable").innerHTML =
             '<div class="fleet-rate-head" role="row">' +
               '<span role="columnheader">Vehicle type</span>' +
-              '<span role="columnheader">5 to 14 (' + pctMid + '% off)</span>' +
-              '<span role="columnheader">15+ (' + pctHigh + '% off)</span>' +
+              '<span role="columnheader">5 to 14 &middot; ' + pctMid + '% off</span>' +
+              '<span role="columnheader">15+ &middot; ' + pctHigh + '% off</span>' +
             '</div>' +
             rateRows.map((r) => (
               '<div class="fleet-rate-row" role="row">' +
@@ -3321,9 +3321,9 @@
           $("#bigPrice").textContent = pctMid + "% to " + pctHigh + "%";
           $("#bigPriceUnit").textContent = "off standard rates";
           $("#bigPriceWas").style.display = "none";
-          $("#savingsAnchor").textContent = scopeObj.name + " (" + cadObj.name + ") \u00B7 Schedule an on-site quote ($0 today).";
+          $("#savingsAnchor").textContent = scopeObj.name + " \u00B7 " + cadObj.name + " \u00B7 Schedule an on-site quote \u00B7 $0 today.";
           $("#estimateLines").innerHTML =
-            '<div class="est-line"><span>' + scopeObj.name + ' (' + cadObj.name + ')</span><span>' + pctMid + '% to ' + pctHigh + '% off</span></div>' +
+            '<div class="est-line"><span>' + scopeObj.name + ' &middot; ' + cadObj.name + '</span><span>' + pctMid + '% to ' + pctHigh + '% off</span></div>' +
             '<div class="est-line"><span>On-site fleet walk &amp; itemized quote</span><span>$0 today</span></div>';
         }
       }
