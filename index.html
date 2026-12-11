@@ -45,12 +45,12 @@
             { "@type": "Offer", "name": "Coupe or Sedan Full Interior Detail", "price": "249", "priceCurrency": "USD" },
             { "@type": "Offer", "name": "Mid-Size SUV or Truck Full Interior Detail", "price": "289", "priceCurrency": "USD" },
             { "@type": "Offer", "name": "3-Row SUV or Full-Size Truck Full Interior Detail", "price": "329", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "Monthly Maintenance Plan ($100 Off Per Visit)", "price": "149", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Monthly Maintenance Plan · $100 Off Per Visit", "price": "149", "priceCurrency": "USD" },
             { "@type": "Offer", "name": "Exterior Hand Wash & Sealant Add-On", "price": "70", "priceCurrency": "USD" },
             { "@type": "Offer", "name": "Wash, Clay & Paint Sealant", "price": "249", "priceCurrency": "USD" },
             { "@type": "Offer", "name": "RUPES Machine Paint Correction", "price": "499", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "3-to-8 Year Ceramic Coating ('The Stack')", "price": "899", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "Commercial Fleet Detailing (5 to 50+ Vehicles)" }
+            { "@type": "Offer", "name": "3-to-8 Year Ceramic Coating", "price": "899", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Commercial Fleet Detailing · 5 to 50+ Vehicles" }
           ]
         }
       },
@@ -2254,12 +2254,12 @@
                 </div>
 
                 <div class="u-field" id="fFleetMixWrap" style="display: none; margin-bottom: 14px;">
-                  <label for="fFleetMix">Approx. fleet size &amp; vehicle mix (optional)</label>
+                  <label for="fFleetMix">Approx. fleet size &amp; vehicle mix</label>
                   <input id="fFleetMix" type="text" placeholder="8 vehicles: F-150s, Transit vans &amp; sedans" />
                 </div>
 
                 <button type="submit" class="btn btn-orange submit-btn-full" id="btnBookSubmit">
-                  Book Driveway Time ($0 Today)
+                  Book Driveway Time
                 </button>
                 <p class="booking-footnote">
                   Pay after walk-around &middot; No contract &middot;
@@ -2372,7 +2372,7 @@
             <button type="button" class="photo-zoom-btn" data-lightbox-idx="0" aria-label="Inspect Porsche 911 GT3 RS detail photo">
               <img src="/images/contractors/orange-sky-detailing/fast/real_hero_gt3rs.webp" alt="Matte black Porsche 911 GT3 RS detailed by Orange Sky Detailing in Scottsdale" width="720" height="440" loading="eager" />
             </button>
-            <figcaption class="photo-note">Porsche 911 GT3 RS satin finish care in North Scottsdale (Click photo to inspect)</figcaption>
+            <figcaption class="photo-note">Porsche 911 GT3 RS satin finish care in North Scottsdale</figcaption>
           </figure>
 
           <div class="photo-stack">
@@ -2654,7 +2654,7 @@
               <h3 class="footer-heading">Services</h3>
               <ul class="footer-nav">
                 <li><a href="#direct-book">Interior Detail &amp; Pricing</a></li>
-                <li><a href="#direct-book">Monthly Maintenance ($100 Off)</a></li>
+                <li><a href="#direct-book">Monthly Maintenance · $100 Off</a></li>
                 <li><a href="/ceramic">Paint Correction &amp; Ceramic</a></li>
                 <li><a href="#popular-services">Commercial Fleet Detailing</a></li>
               </ul>
@@ -2709,7 +2709,7 @@
         highTicket: {
           wash_clay_seal: { label: "Wash, Clay & Seal", sedan: 249, suv_truck: 289, large_3row: 329 },
           paint_correction: { label: "Paint Correction", sedan: 499, suv_truck: 599, large_3row: 699 },
-          ceramic_coating: { label: "3-8 Yr Ceramic ('The Stack')", sedan: 899, suv_truck: 1099, large_3row: 1299 }
+          ceramic_coating: { label: "3-8 Yr Ceramic", sedan: 899, suv_truck: 1099, large_3row: 1299 }
         },
         fleetDiscounts: { tier_5_14: 15, tier_15_50: 22 }
       };
@@ -2955,7 +2955,7 @@
         ceramic: [
           "Full wash, iron decon & clay prep",
           "RUPES machine swirl correction",
-          "3-to-8 yr ceramic armor ('The Stack')",
+          "3-to-8 yr ceramic coating",
           "Drive-ready 60 min after final cure"
         ],
         fleet: [
@@ -2983,7 +2983,7 @@
         const ht = pricing.highTicket || {
           wash_clay_seal: { label: "Wash, Clay & Seal", sedan: 249, suv_truck: 289, large_3row: 329 },
           paint_correction: { label: "Paint Correction", sedan: 499, suv_truck: 599, large_3row: 699 },
-          ceramic_coating: { label: "3-8 Yr Ceramic ('The Stack')", sedan: 899, suv_truck: 1099, large_3row: 1299 }
+          ceramic_coating: { label: "3-8 Yr Ceramic", sedan: 899, suv_truck: 1099, large_3row: 1299 }
         };
 
         const modeTabs = [
@@ -3039,8 +3039,8 @@
         if (fleetPanel) fleetPanel.style.display = curMode === "fleet" ? "block" : "none";
         if (submitBtn && !submitBtn.disabled) {
           submitBtn.textContent = curMode === "fleet"
-            ? "Schedule On-Site Fleet Quote ($0 Today)"
-            : "Book Driveway Time ($0 Today)";
+            ? "Schedule Fleet Walkthrough"
+            : "Book Driveway Time";
         }
 
         if (curMode === "personal") {
@@ -3578,11 +3578,11 @@
           }
           const bk = data.booking;
           const cleanCust = String(bk.customerName || name).replace(/^\[SANDBOX\]\s*/i, "");
-          const vanAssigned = bk.assignedTech === "adam" ? "Van 2 (Adam Schumacher)" : "Van 1 (Brian, Lead Tech)";
+          const cleanVehicle = String(bk.vehicleLabel || "").replace(/\s*\((?:Mid-SUV[^)]*|3-Row[^)]*|Coupe[^)]*|Compact[^)]*|Full-Size[^)]*|Pickup[^)]*|Sedan[^)]*)\)/gi, "").trim();
           const planParams = new URLSearchParams({
             id: String(bk.id || ""),
             name: cleanCust,
-            vehicle: String(bk.vehicleLabel || ""),
+            vehicle: cleanVehicle,
             slot: String(bk.slotWindow || ""),
             date: String(bk.bookingDate || selectedDate),
             time: String(bk.slotTime || selectedSlotTime),
@@ -3596,8 +3596,8 @@
 
           const isFleetQuote = bk.track === "COMMERCIAL_FLEET" && (Number(bk.visitPriceUsd || 0) === 0 || curMode === "fleet");
           const detailLine = isFleetQuote
-            ? (String(bk.slotWindow || "").replace(/[<>&"]/g, "") + " · On-site fleet walk & quote (<strong>" + String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + "</strong>, $0 due today).")
-            : (String(bk.slotWindow || "").replace(/[<>&"]/g, "") + " for your " + String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + " ($" + bk.visitPriceUsd + " · $0 due today).");
+            ? (String(bk.slotWindow || "").replace(/[<>&"]/g, "") + " &middot; On-site fleet walk &amp; quote &middot; <strong>" + cleanVehicle.replace(/[<>&"]/g, "") + "</strong> &middot; $0 due today.")
+            : (String(bk.slotWindow || "").replace(/[<>&"]/g, "") + " &middot; <strong>" + cleanVehicle.replace(/[<>&"]/g, "") + "</strong> &middot; $" + bk.visitPriceUsd + " &middot; $0 due today.");
           const bulletLines = "We bring our own spot-free water and quiet power right to your driveway.";
 
           status.className = "status-msg is-ok";
@@ -3608,7 +3608,7 @@
             bulletLines + "</div>" +
             "<div style='margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;'>" +
             "<a href='" + gcalHref.replace(/'/g, "%27") + "' target='_blank' rel='noopener noreferrer' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#14532D;color:#FFFFFF;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Add to Google Calendar</a>" +
-            "<a href='" + icsHref.replace(/'/g, "%27") + "' download='orange-sky-detailing.ics' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#FFFFFF;color:#14532D;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Apple / Outlook (.ics)</a>" +
+            "<a href='" + icsHref.replace(/'/g, "%27") + "' download='orange-sky-detailing.ics' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#FFFFFF;color:#14532D;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Apple / Outlook Calendar</a>" +
             "<a href='/orangesky-plan?" + planParams.replace(/'/g, "%27") + "' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#FFFFFF;color:#14532D;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Reschedule</a>" +
             "</div>";
         } catch (err) {
@@ -3617,8 +3617,8 @@
         } finally {
           btn.disabled = false;
           btn.textContent = curMode === "fleet"
-            ? "Schedule On-Site Fleet Quote ($0 Today)"
-            : "Book Driveway Time ($0 Today)";
+            ? "Schedule Fleet Walkthrough"
+            : "Book Driveway Time";
           renderCalculator();
         }
       });

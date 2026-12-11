@@ -14,12 +14,12 @@ function stripDashes(raw) {
 }
 
 const OPEN_WINDOWS = [
-  "Tomorrow morning (8:00 AM - 10:00 AM)",
-  "Tomorrow afternoon (12:30 PM - 2:30 PM)",
-  "Thursday morning (9:00 AM - 11:00 AM)",
-  "Friday morning (8:00 AM - 10:00 AM)",
-  "Saturday morning (8:30 AM - 10:30 AM)",
-  "Next Tuesday morning (8:30 AM - 10:30 AM)",
+  "Tomorrow · 8:00 AM - 10:00 AM",
+  "Tomorrow · 12:30 PM - 2:30 PM",
+  "Thursday · 9:00 AM - 11:00 AM",
+  "Friday · 8:00 AM - 10:00 AM",
+  "Saturday · 8:30 AM - 10:30 AM",
+  "Next Tuesday · 8:30 AM - 10:30 AM",
 ];
 
 export default async function handler(req, res) {
@@ -31,9 +31,11 @@ export default async function handler(req, res) {
     /^\[SANDBOX\]\s*/i,
     ""
   );
-  const vehicle = stripDashes(sp.get("vehicle") || "Mid-SUV / Pickup Truck");
-  const slot = stripDashes(sp.get("slot") || "Thursday morning (9:00 AM - 11:00 AM)");
-  const plan = stripDashes(sp.get("plan") || "Monthly Upkeep Plan ($100 Off/Visit)");
+  const vehicle = stripDashes(sp.get("vehicle") || "Mid-SUV / Pickup Truck")
+    .replace(/\s*\((?:Mid-SUV[^)]*|3-Row[^)]*|Coupe[^)]*)\)/gi, "")
+    .trim();
+  const slot = stripDashes(sp.get("slot") || "Thursday · 9:00 AM - 11:00 AM");
+  const plan = stripDashes(sp.get("plan") || "Monthly Upkeep Plan · $100 Off");
   const price = Math.max(99, Number(sp.get("price") || 189));
   const hasExterior = sp.get("ext") === "1";
 
@@ -123,13 +125,13 @@ export default async function handler(req, res) {
       <div class="sum-grid">
         <div class="sum-item"><small>Vehicle</small><b>${escHtml(vehicle)}</b></div>
         <div class="sum-item"><small>Active Plan</small><b>${escHtml(plan)}</b></div>
-        <div class="sum-item"><small>Visit Total ($0 Due Now)</small><b id="dispPrice">$${price} / visit</b></div>
+        <div class="sum-item"><small>Visit Total</small><b id="dispPrice">$${price} / visit</b></div>
       </div>
       <div class="ctrl">
         <div><label for="selSlot">Next Driveway Arrival Window</label><select id="selSlot">${optionsHtml}</select></div>
         <label class="ext-row" for="chkExt">
           <div>
-            <span>Include Exterior Spot-Free Hand Wash &amp; Wax (+$85)</span>
+            <span>Add Exterior Spot-Free Hand Wash &amp; Wax · +$85</span>
             <small>100 gallons of deionized water &amp; quiet power onboard our van</small>
           </div>
           <input type="checkbox" id="chkExt" class="ext-chk"${hasExterior ? " checked" : ""}/>

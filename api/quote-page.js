@@ -1,4 +1,4 @@
-const FALLBACK_QUOTES = {"OS-1020":{"id":"qtsbx-sbx_bk_101","quoteNumber":"OS-1020","customerName":"Marcus Vance","customerEmail":"","customerPhone":"(480) 555-0142","serviceTitle":"2024 Toyota 4Runner · Full Interior Detail","amountUsd":289,"depositUsd":0,"status":"SENT","notes":"Sat, Dec 12 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T16:00:00Z"},"OS-1021":{"id":"qtsbx-sbx_bk_102","quoteNumber":"OS-1021","customerName":"Devon Mercer","customerEmail":"","customerPhone":"(480) 555-0188","serviceTitle":"2024 Porsche 911 Carrera · 5-Year Ceramic Coating ('The Stack')","amountUsd":899,"depositUsd":0,"status":"SENT","notes":"Mon, Dec 14 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T14:45:00Z"},"OS-1022":{"id":"qtsbx-sbx_bk_104","quoteNumber":"OS-1022","customerName":"Desert Air Mechanical","customerEmail":"","customerPhone":"(480) 555-0163","serviceTitle":"8 Ford Transit Service Vans · Monthly On-Site Fleet Wash (15% Volume Rate)","amountUsd":1160,"depositUsd":0,"status":"SENT","notes":"Tue, Dec 15 · 8:00 AM - 10:30 AM · On-site fleet rate","createdAt":"2026-12-10T12:55:00Z"},"OS-1023":{"id":"qtsbx-sbx_bk_103","quoteNumber":"OS-1023","customerName":"Rachel Foster","customerEmail":"","customerPhone":"(480) 555-0194","serviceTitle":"2023 Chevy Tahoe · Full Interior Detail · Bi-Monthly Plan (-$80/Visit)","amountUsd":249,"depositUsd":0,"status":"PAID","notes":"Thu, Dec 10 · 10:30 AM - 1:00 PM · Paid in full after walk-around","createdAt":"2026-12-09T18:20:00Z"}};
+const FALLBACK_QUOTES = {"OS-1020":{"id":"qtsbx-sbx_bk_101","quoteNumber":"OS-1020","customerName":"Marcus Vance","customerEmail":"","customerPhone":"(480) 555-0142","serviceTitle":"2024 Toyota 4Runner · Full Interior Detail","amountUsd":289,"depositUsd":0,"status":"SENT","notes":"Sat, Dec 12 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T16:00:00Z"},"OS-1021":{"id":"qtsbx-sbx_bk_102","quoteNumber":"OS-1021","customerName":"Devon Mercer","customerEmail":"","customerPhone":"(480) 555-0188","serviceTitle":"2024 Porsche 911 Carrera · 5-Year Ceramic Coating","amountUsd":899,"depositUsd":0,"status":"SENT","notes":"Mon, Dec 14 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T14:45:00Z"},"OS-1022":{"id":"qtsbx-sbx_bk_104","quoteNumber":"OS-1022","customerName":"Desert Air Mechanical","customerEmail":"","customerPhone":"(480) 555-0163","serviceTitle":"8 Ford Transit Service Vans · Monthly On-Site Fleet Wash (15% Volume Rate)","amountUsd":1160,"depositUsd":0,"status":"SENT","notes":"Tue, Dec 15 · 8:00 AM - 10:30 AM · On-site fleet rate","createdAt":"2026-12-10T12:55:00Z"},"OS-1023":{"id":"qtsbx-sbx_bk_103","quoteNumber":"OS-1023","customerName":"Rachel Foster","customerEmail":"","customerPhone":"(480) 555-0194","serviceTitle":"2023 Chevy Tahoe · Full Interior Detail · Bi-Monthly Plan · $80 Off","amountUsd":249,"depositUsd":0,"status":"PAID","notes":"Thu, Dec 10 · 10:30 AM - 1:00 PM · Paid in full after walk-around","createdAt":"2026-12-09T18:20:00Z"}};
 
 function escHtml(raw) {
   return String(raw ?? "")
@@ -38,7 +38,7 @@ function defaultAddOnsForTitle(title, amountUsd) {
   const lower = String(title || "").toLowerCase();
   if (Number(amountUsd || 0) <= 0) return [];
   if (/fleet|transit|vans|trucks|commercial/i.test(lower)) {
-    return [{ id: "os-addon-fleet-cab", label: "Add Cab Interior Vacuum & Wipe-Down (All Units)", priceUsd: 240 }];
+    return [{ id: "os-addon-fleet-cab", label: "Cab Interior Vacuum & Wipe-Down", priceUsd: 240 }];
   }
   if (/ceramic|stack|paint correction|polish/i.test(lower)) {
     return [
@@ -48,7 +48,7 @@ function defaultAddOnsForTitle(title, amountUsd) {
   }
   const list = [];
   if (!lower.includes("monthly") && Number(amountUsd) >= 229) {
-    list.push({ id: "os-addon-monthly", label: "Monthly Upkeep Plan (Save $100/visit, cancel anytime)", priceUsd: -100 });
+    list.push({ id: "os-addon-monthly", label: "Monthly Upkeep Plan · Save $100/visit", priceUsd: -100 });
   }
   if (!lower.includes("exterior")) {
     list.push({ id: "os-addon-ext", label: "Exterior Hand Wash & Paint Sealant", priceUsd: 85 });
@@ -132,11 +132,15 @@ export default async function handler(req, res) {
     : rawDates.map((iso) => ({ iso, label: formatDayShort(iso) }));
   const windows = quotePayload && Array.isArray(quotePayload.suggestedWindows) && quotePayload.suggestedWindows.length
     ? quotePayload.suggestedWindows
-    : ["Morning (8:00 AM)", "Midday (1:00 PM)"];
+    : ["8:00 AM Morning", "1:00 PM Midday"];
   const paymentUrl = quotePayload && quotePayload.paymentUrl ? String(quotePayload.paymentUrl) : "";
 
   const cleanCust = q ? String(q.customerName || "").replace(/\s*\(.*?\)\s*/g, "").trim() : "";
-  const titleParts = q ? String(q.serviceTitle || "").split(" · ").map((s) => s.trim()).filter(Boolean) : [];
+  const cleanTitle = q ? String(q.serviceTitle || "")
+    .replace(/\s*\((?:Mid-SUV[^)]*|3-Row[^)]*|Coupe[^)]*|Interior Only|Lead Tech|'The Stack')\)/gi, "")
+    .replace(/\s*\((?:-\$100|-\$80|-\$60|\$100 Off[^)]*|\$80 Off[^)]*|\$60 Off[^)]*)\)/gi, "")
+    .trim() : "";
+  const titleParts = cleanTitle ? cleanTitle.split(" · ").map((s) => s.trim()).filter(Boolean) : [];
   const mainHeadline = titleParts.length > 1 ? titleParts[0] : (q ? q.serviceTitle : "Custom Detail Estimate");
   const subPackage = titleParts.length > 1 ? titleParts.slice(1).join(" · ") : "Mobile Driveway Service";
   const inclusions = q ? inclusionsForTitle(q.serviceTitle) : [];
@@ -290,7 +294,7 @@ export default async function handler(req, res) {
             <div style="font-size:20px;font-weight:800;color:#16100B;" id="onsiteTotalDisp">$${baseAmtNum.toLocaleString()}</div>
           </div>
           <div>
-            <span class="sec-lbl">Add a tip for your tech (optional)</span>
+            <span class="sec-lbl">Tip for your tech</span>
             <div class="chip-row" id="tipRow">
               <button type="button" class="chip-btn is-on" data-tip="0">No tip</button>
               <button type="button" class="chip-btn" data-tip="20">+$20</button>
@@ -367,7 +371,7 @@ export default async function handler(req, res) {
       const rawAmt = Number(q.amountUsd || 0);
       const baseAmount = rawAmt <= 0 ? 0 : Math.max(49, rawAmt - prevDelta);
       let prefDate = q.preferredDate || (BOOT.dateChips && BOOT.dateChips[0] && BOOT.dateChips[0].iso) || "";
-      let prefWin = (BOOT.windows && BOOT.windows[0]) || "Morning (8:00 AM)";
+      let prefWin = (BOOT.windows && BOOT.windows[0]) || "8:00 AM Morning";
       let showOtherDate = false;
 
       function calcTotal() {
@@ -584,7 +588,7 @@ export default async function handler(req, res) {
             const last4 = cardNum.replace(/\D/g, "").slice(-4) || "4242";
             const paidTotal = Number((data.quote && data.quote.amountUsd) || (calcTotal() + tipUsd));
             if (paidMeta) {
-              paidMeta.textContent = "$" + paidTotal.toLocaleString() + " paid (Card ending in " + last4 + "). Love how your vehicle turned out? A quick Google review helps our local crew a ton.";
+              paidMeta.textContent = "$" + paidTotal.toLocaleString() + " paid · Card ending in " + last4 + ". Love how your vehicle turned out? A quick Google review helps our local crew a ton.";
             }
             if (paidWrap) paidWrap.style.display = "flex";
           } catch (err) {
