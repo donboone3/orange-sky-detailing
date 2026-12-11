@@ -69,6 +69,10 @@
     {
       "source": "/api/orangesky-calendar.ics",
       "destination": "/api/calendar-ics"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/images/contractors/orange-sky-detailing/fast/logo_trimmed.webp"
     }
   ],
   "headers": [

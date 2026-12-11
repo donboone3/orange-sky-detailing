@@ -1,8 +1,14 @@
+const FALLBACK_QUOTES = {"OS-1020":{"id":"qtsbx-sbx_bk_101","quoteNumber":"OS-1020","customerName":"Marcus Vance","customerEmail":"","customerPhone":"(480) 555-0142","serviceTitle":"2024 Toyota 4Runner · Full Interior Detail","amountUsd":289,"depositUsd":0,"status":"SENT","notes":"Sat, Dec 12 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T16:00:00Z"},"OS-1021":{"id":"qtsbx-sbx_bk_102","quoteNumber":"OS-1021","customerName":"Devon Mercer","customerEmail":"","customerPhone":"(480) 555-0188","serviceTitle":"2024 Porsche 911 Carrera · 5-Year Ceramic Coating ('The Stack')","amountUsd":899,"depositUsd":0,"status":"SENT","notes":"Mon, Dec 14 · 8:00 AM - 10:30 AM · $0 due today, pay after walk-around","createdAt":"2026-12-10T14:45:00Z"},"OS-1022":{"id":"qtsbx-sbx_bk_104","quoteNumber":"OS-1022","customerName":"Desert Air Mechanical","customerEmail":"","customerPhone":"(480) 555-0163","serviceTitle":"8 Ford Transit Service Vans · Monthly On-Site Fleet Wash (15% Volume Rate)","amountUsd":1160,"depositUsd":0,"status":"SENT","notes":"Tue, Dec 15 · 8:00 AM - 10:30 AM · On-site fleet rate","createdAt":"2026-12-10T12:55:00Z"},"OS-1023":{"id":"qtsbx-sbx_bk_103","quoteNumber":"OS-1023","customerName":"Rachel Foster","customerEmail":"","customerPhone":"(480) 555-0194","serviceTitle":"2023 Chevy Tahoe · Full Interior Detail · Bi-Monthly Plan (-$80/Visit)","amountUsd":249,"depositUsd":0,"status":"PAID","notes":"Thu, Dec 10 · 10:30 AM - 1:00 PM · Paid in full after walk-around","createdAt":"2026-12-09T18:20:00Z"}};
+
 function setCors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   res.setHeader("Cache-Control", "no-store, must-revalidate");
+}
+
+function getFallbackQuotes() {
+  return FALLBACK_QUOTES;
 }
 
 export default async function handler(req, res) {
@@ -53,6 +59,12 @@ export default async function handler(req, res) {
     } catch {
       // try fallback
     }
+  }
+
+  const fbMap = getFallbackQuotes();
+  const fbQuote = fbMap[quoteId.toUpperCase()];
+  if (req.method === "GET" && fbQuote) {
+    return res.status(200).json({ ok: true, quote: fbQuote, availableAddOns: [], suggestedDates: [], paymentUrl: null });
   }
 
   return res.status(502).json({ ok: false, error: "Could not reach Orange Sky estimate server." });

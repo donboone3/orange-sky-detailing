@@ -62,14 +62,15 @@ export default async function handler(req, res) {
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" type="image/webp" href="/images/contractors/orange-sky-detailing/fast/logo_trimmed.webp"/>
   <title>Manage My Monthly Upkeep Plan | Orange Sky Detailing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html,body{width:100%;max-width:100%;overflow-x:clip;background:#FAF7F2;color:#1F1713;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
-    h1,h2{font-family:'Fraunces',Georgia,serif;letter-spacing:-0.025em}
+    html,body{width:100%;max-width:100%;overflow-x:clip;background:#FAF7F2;color:#16100B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;font-variant-numeric:tabular-nums}
+    h1,h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-0.025em;font-weight:800}
     a{color:inherit;text-decoration:none}
     button,select{font:inherit}
     .hdr{background:#1B120E;color:#FFFFFF;padding:14px 18px}
@@ -108,7 +109,7 @@ export default async function handler(req, res) {
 <body>
   <header class="hdr">
     <div class="hdr-in">
-      <a href="/" aria-label="Orange Sky Detailing">
+      <a href="/" aria-label="Orange Sky Detailing" style="min-height:44px;display:inline-flex;align-items:center">
         <img src="/images/contractors/orange-sky-detailing/fast/logo_trimmed.webp" alt="Orange Sky Detailing" width="164" height="36"/>
       </a>
       <a href="tel:+14804524139" class="hdr-tel">(480) 452-4139</a>

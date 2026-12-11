@@ -696,11 +696,17 @@
       display: grid;
       gap: 4px;
     }
+    .seg-track-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .seg-track-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .seg-track-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .seg-track-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
     .seg-btn {
       appearance: none;
@@ -811,6 +817,60 @@
       white-space: nowrap;
     }
 
+    /* Open Hairline Commercial Fleet Pricing Breakdown */
+    .fleet-breakdown-panel {
+      margin-top: 24px;
+    }
+    .fleet-rate-table {
+      margin-top: 10px;
+      border-top: 1.5px solid var(--ink);
+    }
+    .fleet-rate-head,
+    .fleet-rate-row {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr 0.85fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .fleet-rate-head {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .fleet-rate-head span:not(:first-child),
+    .fleet-rate-row span:not(:first-child) {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .fleet-rate-type {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .fleet-rate-type small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .fleet-rate-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fleet-rate-val.is-best {
+      color: var(--copper);
+    }
+    .fleet-rate-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     /* Hormozi Un-Boxed Value Stack Checklist (Show Value Before Price) */
     .included-stack {
       margin-top: 20px;
@@ -858,6 +918,14 @@
       letter-spacing: -0.03em;
       line-height: 1;
       color: var(--ink);
+    }
+    .price-display.is-fleet {
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .price-display.is-fleet .price-amount {
+      font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+      white-space: nowrap;
     }
     .price-unit {
       font-size: 0.95rem;
@@ -1758,6 +1826,11 @@
       color: #D2C3B3;
     }
 
+      @media (max-width: 1140px) {
+        .seg-track-5 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
       @media (max-width: 1040px) {
         .sky-bg-scrim {
           background: radial-gradient(ellipse 84% 78% at 50% 44%, rgba(62, 15, 4, 0.72) 0%, rgba(76, 19, 5, 0.44) 64%, rgba(217, 86, 22, 0.04) 100%);
@@ -1849,13 +1922,24 @@
       .cal-slots-grid {
         grid-template-columns: 1fr 1fr;
       }
+      .fleet-rate-head,
+      .fleet-rate-row {
+        grid-template-columns: 1.35fr 0.8fr 0.8fr;
+        gap: 6px;
+        font-size: 0.82rem;
+      }
+      .fleet-rate-head {
+        font-size: 0.68rem;
+      }
       .seg-btn {
         min-height: 48px;
         flex-direction: row;
         justify-content: space-between;
         padding: 8px 14px;
       }
-      .seg-track-4 .seg-btn {
+      .seg-track-4 .seg-btn,
+      .seg-track-5 .seg-btn,
+      .seg-track-2 .seg-btn {
         flex-direction: column;
         justify-content: center;
       }
@@ -2018,13 +2102,13 @@
 
               <div class="control-group">
                 <div class="control-header">
-                  <span class="control-label">Service</span>
-                  <span class="control-hint" id="serviceHint">Priced by vehicle size</span>
+                  <span class="control-label">Booking type</span>
+                  <span class="control-hint" id="serviceHint">Combine interior &amp; exterior plans</span>
                 </div>
-                <div class="seg-track seg-track-4" id="serviceTypeGrid" role="group" aria-label="Service package"></div>
+                <div class="seg-track seg-track-2" id="serviceTypeGrid" role="group" aria-label="Booking type"></div>
               </div>
 
-              <div class="control-group">
+              <div class="control-group" id="sizeControlGroup">
                 <div class="control-header">
                   <span class="control-label">Vehicle size</span>
                   <span class="control-hint" id="vehicleExamples">Examples: 4Runner, F-150, Macan, Wrangler</span>
@@ -2034,22 +2118,54 @@
 
               <div class="control-group" id="planControlGroup">
                 <div class="control-header">
-                  <span class="control-label" id="planGroupLabel">How often</span>
-                  <span class="control-hint" id="planGroupHint">No contract</span>
+                  <span class="control-label" id="planGroupLabel">Interior plan</span>
+                  <span class="control-hint" id="planGroupHint">No contract &middot; Pause anytime</span>
                 </div>
-                <div class="seg-track seg-track-4" id="planGrid" role="group" aria-label="Maintenance schedule"></div>
+                <div class="seg-track seg-track-4" id="planGrid" role="group" aria-label="Interior plan"></div>
               </div>
 
-              <button type="button" class="addon-row" id="btnExterior" aria-pressed="false">
-                <span class="addon-left">
-                  <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-                  <span>
-                    <span class="addon-title">Add exterior wash &amp; wax</span>
-                    <span class="addon-desc">Spot-free rinse, foam wash, wheels &amp; spray sealant</span>
-                  </span>
-                </span>
-                <span class="addon-price" id="extPriceTag">+$85</span>
-              </button>
+              <div class="control-group" id="exteriorControlGroup">
+                <div class="control-header">
+                  <span class="control-label" id="exteriorGroupLabel">Exterior plan</span>
+                  <span class="control-hint" id="exteriorGroupHint">Combine with interior plan</span>
+                </div>
+                <div class="seg-track seg-track-4" id="exteriorGrid" role="group" aria-label="Exterior plan"></div>
+              </div>
+
+              <div class="control-group" id="ceramicSubGroup" style="display: none;">
+                <div class="control-header">
+                  <span class="control-label">Polish or ceramic level</span>
+                  <span class="control-hint">Shaded garage or shop bay</span>
+                </div>
+                <div class="seg-track seg-track-2" id="ceramicSubGrid" role="group" aria-label="Polish or ceramic level"></div>
+              </div>
+
+              <div class="fleet-breakdown-panel" id="fleetBreakdownPanel" style="display: none;">
+                <div class="control-group" style="margin-top: 0; margin-bottom: 18px;">
+                  <div class="control-header">
+                    <span class="control-label">Fleet coverage plan</span>
+                    <span class="control-hint">Mix &amp; match at your yard</span>
+                  </div>
+                  <div class="seg-track seg-track-3" id="fleetScopeGrid" role="group" aria-label="Fleet coverage plan"></div>
+                </div>
+
+                <div class="control-group" style="margin-top: 0; margin-bottom: 20px;">
+                  <div class="control-header">
+                    <span class="control-label">Fleet schedule</span>
+                    <span class="control-hint">Single monthly invoice</span>
+                  </div>
+                  <div class="seg-track seg-track-4" id="fleetCadenceGrid" role="group" aria-label="Fleet schedule"></div>
+                </div>
+
+                <div class="control-header">
+                  <span class="control-label">Commercial fleet pricing breakdown</span>
+                  <span class="control-hint" id="fleetTierHint">Volume rates by vehicle size</span>
+                </div>
+                <div class="fleet-rate-table" id="fleetRateTable" role="table" aria-label="Commercial fleet volume pricing breakdown"></div>
+                <p class="fleet-rate-note">
+                  Mixed fleet of trucks, vans, and cars? Pick a time on the calendar to schedule an on-site fleet visit. We walk your exact mix at your yard or office and send one itemized quote and invoice to approve and pay online.
+                </p>
+              </div>
 
               <div class="included-stack">
                 <p class="included-heading" id="includedHeading">Included:</p>
@@ -2135,6 +2251,11 @@
                 <div class="u-field" style="margin-bottom: 14px;">
                   <label for="fAddress" id="fAddressLabel">Driveway street address *</label>
                   <input id="fAddress" type="text" autocomplete="street-address" required placeholder="Street address" />
+                </div>
+
+                <div class="u-field" id="fFleetMixWrap" style="display: none; margin-bottom: 14px;">
+                  <label for="fFleetMix">Approx. fleet size &amp; vehicle mix (optional)</label>
+                  <input id="fFleetMix" type="text" placeholder="8 vehicles: F-150s, Transit vans &amp; sedans" />
                 </div>
 
                 <button type="submit" class="btn btn-orange submit-btn-full" id="btnBookSubmit">
@@ -2604,12 +2725,14 @@
         large_3row: "Tahoe, Escalade, Suburban, Rivian R1S, F-250"
       };
 
-      let curService = "interior"; // interior | wash_clay_seal | ceramic_coating | fleet
-      let curCeramicSub = "ceramic_coating"; // ceramic_coating | paint_correction
+      let curMode = "personal"; // personal | fleet
+      let curExt = "none"; // none | wash_wax | wash_clay_seal | ceramic
+      let curCeramicSub = "ceramic_coating"; // paint_correction | ceramic_coating
+      let curFleetScope = "both"; // both | interior | exterior
+      let curFleetCadence = "monthly"; // biweekly | monthly | quarterly | custom
       let curFleetCount = 8;
       let curSize = "suv_truck";
-      let curPlan = "monthly";
-      let addExt = false;
+      let curPlan = "monthly"; // monthly | biMonthly | quarterly | oneTime | none
 
       /* Live Calendar State (28-day Phoenix Mon-Sat matrix) */
       const DEFAULT_SLOTS = [
@@ -2802,7 +2925,7 @@
       }
 
       $("#fVehicle").addEventListener("input", (e) => {
-        if (curService === "fleet") return;
+        if (curMode === "fleet") return;
         const matched = detectVehicleSize(e.target.value);
         if (matched && matched !== curSize) {
           curSize = matched;
@@ -2811,43 +2934,49 @@
       });
 
       const INCLUDED_BY_SERVICE = {
-        interior: {
-          heading: "Included in every interior detail:",
-          items: [
-            "212\u00B0F steam across vents & cupholders",
-            "Heated carpet, mat & seat shampoo",
-            "Pet hair & matte UV leather care",
-            "Own spot-free water & power onboard"
-          ]
-        },
-        wash_clay_seal: {
-          heading: "Included in Wash, Clay & Paint Sealant:",
-          items: [
-            "100-gal spot-free deionized hand wash",
-            "Iron & brake-dust fallout removal",
-            "Fine clay bar clear-coat decon",
-            "6-to-12 month Arizona UV polymer sealant"
-          ]
-        },
-        ceramic_coating: {
-          heading: "Included in Paint Correction & Ceramic:",
-          items: [
-            "Iron decon & fine clay bar treatment",
-            "RUPES machine polish (swirl removal)",
-            "3-to-8 yr ceramic armor ('The Stack')",
-            "Drive-ready 60 min after final cure"
-          ]
-        },
-        fleet: {
-          heading: "Included in Commercial Fleet Detailing:",
-          items: [
-            "On-site washing & interiors at your yard",
-            "15% off (5-14 units) or 22% off (15+ units)",
-            "100-gal spot-free DI water & power onboard",
-            "Consolidated monthly Net-15 invoice"
-          ]
-        }
+        interior: [
+          "212\u00B0F steam vents & trim",
+          "Heated carpet & seat shampoo",
+          "Pet hair & matte UV leather",
+          "Spot-free water & power onboard"
+        ],
+        wash_wax: [
+          "Spot-free deionized hand wash",
+          "Deep wheel & tire degrease",
+          "Spray wax & UV sealant boost",
+          "Exterior glass & jamb wipe-down"
+        ],
+        wash_clay_seal: [
+          "100-gal spot-free DI hand wash",
+          "Iron fallout & brake-dust decon",
+          "Fine clay bar clear-coat reset",
+          "6-to-12 mo Arizona UV sealant"
+        ],
+        ceramic: [
+          "Full wash, iron decon & clay prep",
+          "RUPES machine swirl correction",
+          "3-to-8 yr ceramic armor ('The Stack')",
+          "Drive-ready 60 min after final cure"
+        ],
+        fleet: [
+          "On-site washing & interiors at your yard or office",
+          "15% off (5 to 14 units) or 22% off (15+ units)",
+          "100-gal spot-free DI water & power onboard",
+          "On-site fleet quote & itemized digital invoice"
+        ]
       };
+
+      const FLEET_SCOPES = [
+        { key: "both", name: "Interior + Exterior", sub: "Full inside & out" },
+        { key: "interior", name: "Interior Plan", sub: "Cabins, steam & seats" },
+        { key: "exterior", name: "Exterior Wash Plan", sub: "Spot-free wash & wax" }
+      ];
+      const FLEET_CADENCES = [
+        { key: "biweekly", name: "Every 2 wks", sub: "Bi-weekly plan" },
+        { key: "monthly", name: "Every 1 mo", sub: "Monthly plan" },
+        { key: "quarterly", name: "Every 3 mos", sub: "Quarterly plan" },
+        { key: "custom", name: "1 visit / Custom", sub: "Quote on site" }
+      ];
 
       function renderCalculator() {
         const sObj = pricing.sizes.find((s) => s.id === curSize) || pricing.sizes[1];
@@ -2857,224 +2986,375 @@
           ceramic_coating: { label: "3-8 Yr Ceramic ('The Stack')", sedan: 899, suv_truck: 1099, large_3row: 1299 }
         };
 
-        const svcTabs = [
-          { key: "interior", name: "Interior Detail", sub: "Save $100/mo" },
-          { key: "wash_clay_seal", name: "Wash, Clay & Seal", sub: "From $" + ht.wash_clay_seal.sedan },
-          { key: "ceramic_coating", name: "Polish & Ceramic", sub: "From $" + ht.paint_correction.sedan },
-          { key: "fleet", name: "Fleet (5+ Vans)", sub: "15% to 22% off" }
+        const modeTabs = [
+          { key: "personal", name: "Personal Vehicle", sub: "Interior, exterior & ceramic plans" },
+          { key: "fleet", name: "Commercial Fleet (5+)", sub: "15% to 22% off \u00B7 On-site quote" }
         ];
-        $("#serviceTypeGrid").innerHTML = svcTabs.map((t) => (
-          '<button type="button" class="seg-btn ' + (t.key === curService ? "is-active" : "") + '" data-svc="' + t.key + '" aria-pressed="' + (t.key === curService) + '">' +
+        $("#serviceTypeGrid").innerHTML = modeTabs.map((t) => (
+          '<button type="button" class="seg-btn ' + (t.key === curMode ? "is-active" : "") + '" data-mode="' + t.key + '" aria-pressed="' + (t.key === curMode) + '">' +
             '<span class="seg-main">' + t.name + '</span>' +
             '<span class="seg-sub">' + t.sub + '</span>' +
           '</button>'
         )).join("");
-        $$("[data-svc]").forEach((b) => b.addEventListener("click", () => {
-          curService = b.getAttribute("data-svc");
+        $$("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+          curMode = b.getAttribute("data-mode");
           renderCalculator();
         }));
-
-        $("#vehicleExamples").textContent = "Examples: " + (sObj.examples || defaultExamples[sObj.id] || "");
-        $("#extPriceTag").textContent = "+$" + sObj.exteriorAddOnUsd;
-
-        $("#sizeGrid").innerHTML = pricing.sizes.map((s) => {
-          const title = shortNames[s.id] || s.label;
-          let subPrice = "$" + s.interiorBaseUsd + " interior";
-          if (curService === "wash_clay_seal") subPrice = "$" + ht.wash_clay_seal[s.id] + " package";
-          else if (curService === "ceramic_coating") subPrice = "$" + ht[curCeramicSub][s.id] + " package";
-          else if (curService === "fleet") subPrice = "$" + s.interiorBaseUsd + " base/unit";
-          return (
-            '<button type="button" class="seg-btn ' + (s.id === curSize ? "is-active" : "") + '" data-size="' + s.id + '" aria-pressed="' + (s.id === curSize) + '">' +
-              '<span class="seg-main">' + title + '</span>' +
-              '<span class="seg-sub">' + subPrice + '</span>' +
-            '</button>'
-          );
-        }).join("");
-
-        $$("[data-size]").forEach((b) => b.addEventListener("click", () => {
-          curSize = b.getAttribute("data-size");
-          renderCalculator();
-        }));
-
-        const inc = INCLUDED_BY_SERVICE[curService] || INCLUDED_BY_SERVICE.interior;
-        $("#includedHeading").textContent = inc.heading;
-        $("#includedList").innerHTML = inc.items.map((txt) => (
-          '<li><span class="inc-check" aria-hidden="true">&#10003;</span><span>' + txt + '</span></li>'
-        )).join("");
 
         const vLabel = $("#fVehicleLabel");
         const vInput = $("#fVehicle");
         const aLabel = $("#fAddressLabel");
+        const fleetMixWrap = $("#fFleetMixWrap");
         if (vLabel && vInput && aLabel) {
-          if (curService === "fleet") {
+          if (curMode === "fleet") {
             vLabel.textContent = "Company name *";
             vInput.placeholder = "Desert Ridge Plumbing";
             vInput.setAttribute("autocomplete", "organization");
             aLabel.textContent = "Yard or office street address *";
+            if (fleetMixWrap) fleetMixWrap.style.display = "flex";
           } else {
             vLabel.textContent = "Vehicle *";
             vInput.placeholder = "2015 Ford F-150";
             vInput.removeAttribute("autocomplete");
             aLabel.textContent = "Driveway street address *";
+            if (fleetMixWrap) fleetMixWrap.style.display = "none";
           }
         }
 
-        const extBtn = $("#btnExterior");
+        const sizeGroup = $("#sizeControlGroup");
         const planGroup = $("#planControlGroup");
+        const extGroup = $("#exteriorControlGroup");
+        const ceramicGroup = $("#ceramicSubGroup");
+        const fleetPanel = $("#fleetBreakdownPanel");
+        const submitBtn = $("#btnBookSubmit");
+        const priceDisplay = $(".price-display");
 
-        if (curService === "interior") {
-          $("#serviceHint").textContent = "Priced by vehicle size";
-          extBtn.style.display = "flex";
-          extBtn.classList.toggle("is-checked", addExt);
-          extBtn.setAttribute("aria-pressed", String(addExt));
-          planGroup.style.display = "block";
-          $("#planGroupLabel").textContent = "How often";
-          $("#planGroupHint").textContent = "No contract";
+        if (priceDisplay) {
+          priceDisplay.classList.toggle("is-fleet", curMode === "fleet");
+        }
+        if (sizeGroup) sizeGroup.style.display = curMode === "fleet" ? "none" : "block";
+        if (planGroup) planGroup.style.display = curMode === "fleet" ? "none" : "block";
+        if (extGroup) extGroup.style.display = curMode === "fleet" ? "none" : "block";
+        if (ceramicGroup) ceramicGroup.style.display = (curMode === "personal" && curExt === "ceramic") ? "block" : "none";
+        if (fleetPanel) fleetPanel.style.display = curMode === "fleet" ? "block" : "none";
+        if (submitBtn && !submitBtn.disabled) {
+          submitBtn.textContent = curMode === "fleet"
+            ? "Schedule On-Site Fleet Quote ($0 Today)"
+            : "Book Driveway Time ($0 Today)";
+        }
 
-          const gross = sObj.interiorBaseUsd + (addExt ? sObj.exteriorAddOnUsd : 0);
+        if (curMode === "personal") {
+          const isHighTicketExt = curExt === "wash_clay_seal" || curExt === "ceramic";
+          if (!isHighTicketExt && curPlan === "none") {
+            curPlan = "monthly";
+          }
+
+          $("#serviceHint").textContent = "Combine interior & exterior plans";
+          $("#vehicleExamples").textContent = "Examples: " + (sObj.examples || defaultExamples[sObj.id] || "");
+
+          $("#sizeGrid").innerHTML = pricing.sizes.map((s) => {
+            const title = shortNames[s.id] || s.label;
+            const subPrice = "$" + s.interiorBaseUsd + " base interior";
+            return (
+              '<button type="button" class="seg-btn ' + (s.id === curSize ? "is-active" : "") + '" data-size="' + s.id + '" aria-pressed="' + (s.id === curSize) + '">' +
+                '<span class="seg-main">' + title + '</span>' +
+                '<span class="seg-sub">' + subPrice + '</span>' +
+              '</button>'
+            );
+          }).join("");
+          $$("[data-size]").forEach((b) => b.addEventListener("click", () => {
+            curSize = b.getAttribute("data-size");
+            renderCalculator();
+          }));
+
           const mDisc = Number(pricing.planDiscounts.monthly || 100);
           const bDisc = Number(pricing.planDiscounts.biMonthly || 80);
           const qDisc = Number(pricing.planDiscounts.quarterly || 60);
 
-          const plans = [
-            { key: "monthly", name: "Every 1 mo", sub: "$" + Math.max(79, gross - mDisc) + " \u00B7 $" + mDisc + " off", disc: mDisc, line: "1-month plan discount", anchor: "Saves $" + (mDisc * 12).toLocaleString() + "/yr vs. one-time visits \u00B7 $0 due today." },
-            { key: "biMonthly", name: "Every 2 mos", sub: "$" + Math.max(79, gross - bDisc) + " \u00B7 $" + bDisc + " off", disc: bDisc, line: "2-month plan discount", anchor: "Saves $" + (bDisc * 6).toLocaleString() + "/yr \u00B7 $0 due today \u00B7 No contract." },
-            { key: "quarterly", name: "Every 3 mos", sub: "$" + Math.max(79, gross - qDisc) + " \u00B7 $" + qDisc + " off", disc: qDisc, line: "3-month plan discount", anchor: "Saves $" + (qDisc * 4).toLocaleString() + "/yr \u00B7 $0 due today \u00B7 No contract." },
-            { key: "oneTime", name: "1 visit", sub: "$" + gross + " total", disc: 0, line: "", anchor: "$0 due today \u00B7 Save $" + mDisc + "/visit on Every 1 mo." }
-          ];
+          const intBase = Number(sObj.interiorBaseUsd);
+          const extWaxUsd = Number(sObj.exteriorAddOnUsd);
+          const recExtAdd = curExt === "wash_wax" ? extWaxUsd : 0;
+          const recGross = intBase + recExtAdd;
 
-          $("#planGrid").className = "seg-track seg-track-4";
-          $("#planGrid").innerHTML = plans.map((p) => (
+          const discFmt = (disc) => (isHighTicketExt ? "-$" + disc : "$" + disc + " off");
+          const planOpts = [
+            { key: "monthly", name: "Every 1 mo", sub: "$" + Math.max(79, recGross - mDisc) + " \u00B7 " + discFmt(mDisc), disc: mDisc, line: "1-month plan discount" },
+            { key: "biMonthly", name: "Every 2 mos", sub: "$" + Math.max(79, recGross - bDisc) + " \u00B7 " + discFmt(bDisc), disc: bDisc, line: "2-month plan discount" },
+            { key: "quarterly", name: "Every 3 mos", sub: "$" + Math.max(79, recGross - qDisc) + " \u00B7 " + discFmt(qDisc), disc: qDisc, line: "3-month plan discount" },
+            { key: "oneTime", name: "1 visit", sub: "$" + recGross + " total", disc: 0, line: "" }
+          ];
+          if (isHighTicketExt) {
+            planOpts.push({ key: "none", name: "No interior", sub: "Exterior only", disc: 0, line: "" });
+          }
+
+          $("#planGrid").className = isHighTicketExt ? "seg-track seg-track-5" : "seg-track seg-track-4";
+          $("#planGrid").innerHTML = planOpts.map((p) => (
             '<button type="button" class="seg-btn ' + (p.key === curPlan ? "is-active" : "") + '" data-plan="' + p.key + '" aria-pressed="' + (p.key === curPlan) + '">' +
               '<span class="seg-main">' + p.name + '</span>' +
               '<span class="seg-sub">' + p.sub + '</span>' +
             '</button>'
           )).join("");
-
           $$("[data-plan]").forEach((b) => b.addEventListener("click", () => {
             curPlan = b.getAttribute("data-plan");
             renderCalculator();
           }));
 
-          const activePlan = plans.find((p) => p.key === curPlan) || plans[0];
-          const total = Math.max(79, gross - activePlan.disc);
+          const htKeyResolved = curExt === "wash_clay_seal" ? "wash_clay_seal" : curCeramicSub;
+          const htPkg = ht[htKeyResolved] || ht.ceramic_coating;
+          const htPrice = Number(htPkg[curSize] || 0);
+          const prefixPlus = curPlan === "none" ? "$" : "+$";
 
-          animateBigPrice(total);
-          $("#bigPriceUnit").textContent = activePlan.disc > 0 ? "per visit" : "total";
-          const wasEl = $("#bigPriceWas");
-          if (activePlan.disc > 0) {
-            wasEl.style.display = "inline";
-            wasEl.textContent = "$" + gross;
-          } else {
-            wasEl.style.display = "none";
-          }
-          $("#savingsAnchor").textContent = activePlan.anchor;
-
-          const lines = [
-            '<div class="est-line"><span>' + (shortNames[sObj.id] || sObj.label) + ' full interior</span><span>$' + sObj.interiorBaseUsd + '</span></div>'
+          const extOpts = [
+            { key: "none", name: "None", sub: "Interior only" },
+            { key: "wash_wax", name: "Wash & Wax Plan", sub: "+$" + extWaxUsd + "/visit" },
+            { key: "wash_clay_seal", name: "Wash, Clay & Seal", sub: prefixPlus + ht.wash_clay_seal[curSize] },
+            { key: "ceramic", name: "Polish & Ceramic", sub: (curPlan === "none" ? "From $" : "+$") + ht.paint_correction[curSize] }
           ];
-          if (addExt) {
-            lines.push('<div class="est-line"><span>Exterior hand wash &amp; wax</span><span>+$' + sObj.exteriorAddOnUsd + '</span></div>');
-          }
-          if (activePlan.disc > 0) {
-            lines.push('<div class="est-line is-discount"><span>' + activePlan.line + '</span><span>-$' + activePlan.disc + '</span></div>');
-          }
-          $("#estimateLines").innerHTML = lines.join("");
-        } else if (curService === "wash_clay_seal") {
-          $("#serviceHint").textContent = "Decontamination wash, clay bar & 6-to-12 mo sealant";
-          extBtn.style.display = "none";
-          planGroup.style.display = "none";
-          const total = Number(ht.wash_clay_seal[curSize] || 289);
-          animateBigPrice(total);
-          $("#bigPriceUnit").textContent = "complete package";
-          $("#bigPriceWas").style.display = "none";
-          $("#savingsAnchor").textContent = "Includes spot-free wash, iron fallout decon, clay bar & polymer UV sealant.";
-          $("#estimateLines").innerHTML =
-            '<div class="est-line"><span>' + (shortNames[sObj.id] || sObj.label) + ' Wash, Clay &amp; Sealant</span><span>$' + total + '</span></div>' +
-            '<div class="est-line"><span>100-gal spot-free DI water &amp; wheel barrels</span><span>Included</span></div>';
-        } else if (curService === "ceramic_coating") {
-          $("#serviceHint").textContent = "Machine swirl correction & multi-year Arizona UV armor";
-          extBtn.style.display = "none";
-          planGroup.style.display = "block";
-          $("#planGroupLabel").textContent = "Protection level";
-          $("#planGroupHint").textContent = "Shaded garage or shop bay";
-          const cerOpts = [
-            { key: "paint_correction", name: "RUPES Polish", sub: "$" + ht.paint_correction[curSize] + " \u00B7 Swirl removal" },
-            { key: "ceramic_coating", name: "3-8 Yr Ceramic", sub: "$" + ht.ceramic_coating[curSize] + " \u00B7 'The Stack'" }
-          ];
-          $("#planGrid").className = "seg-track";
-          $("#planGrid").style.gridTemplateColumns = "1fr 1fr";
-          $("#planGrid").innerHTML = cerOpts.map((o) => (
-            '<button type="button" class="seg-btn ' + (o.key === curCeramicSub ? "is-active" : "") + '" data-cer-sub="' + o.key + '" aria-pressed="' + (o.key === curCeramicSub) + '">' +
-              '<span class="seg-main">' + o.name + '</span>' +
-              '<span class="seg-sub">' + o.sub + '</span>' +
+          $("#exteriorGroupHint").textContent = curPlan === "none"
+            ? "Standalone exterior protection"
+            : "Combine with interior plan";
+          $("#exteriorGrid").innerHTML = extOpts.map((eo) => (
+            '<button type="button" class="seg-btn ' + (eo.key === curExt ? "is-active" : "") + '" data-ext="' + eo.key + '" aria-pressed="' + (eo.key === curExt) + '">' +
+              '<span class="seg-main">' + eo.name + '</span>' +
+              '<span class="seg-sub">' + eo.sub + '</span>' +
             '</button>'
           )).join("");
-          $$("[data-cer-sub]").forEach((b) => b.addEventListener("click", () => {
-            curCeramicSub = b.getAttribute("data-cer-sub");
+          $$("[data-ext]").forEach((b) => b.addEventListener("click", () => {
+            curExt = b.getAttribute("data-ext");
+            if (curExt === "none" || curExt === "wash_wax") {
+              if (curPlan === "none") curPlan = "monthly";
+            }
             renderCalculator();
           }));
-          const pkg = ht[curCeramicSub] || ht.ceramic_coating;
-          const total = Number(pkg[curSize] || 1099);
-          animateBigPrice(total);
-          $("#bigPriceUnit").textContent = "complete package";
-          $("#bigPriceWas").style.display = "none";
-          $("#savingsAnchor").textContent = "Includes iron wash, clay bar, RUPES machine polish & 60-minute drive-ready cure.";
-          $("#estimateLines").innerHTML =
-            '<div class="est-line"><span>' + (shortNames[sObj.id] || sObj.label) + ' ' + pkg.label + '</span><span>$' + total + '</span></div>' +
-            '<div class="est-line"><span>Iron decon, clay bar &amp; machine polish</span><span>Included</span></div>';
-        } else {
-          $("#serviceHint").textContent = "On-site commercial yard service (single monthly invoice)";
-          extBtn.style.display = "none";
-          planGroup.style.display = "block";
-          $("#planGroupLabel").textContent = "Fleet size";
-          $("#planGroupHint").textContent = "15% off 5-14 \u00B7 22% off 15+";
-          $("#planGrid").style.gridTemplateColumns = "";
-          $("#planGrid").className = "seg-track seg-track-4";
-          const counts = [5, 8, 12, 16];
-          $("#planGrid").innerHTML = counts.map((cnt) => {
-            const pct = cnt >= 15 ? 22 : 15;
-            return (
-              '<button type="button" class="seg-btn ' + (cnt === curFleetCount ? "is-active" : "") + '" data-fleet-cnt="' + cnt + '" aria-pressed="' + (cnt === curFleetCount) + '">' +
-                '<span class="seg-main">' + (cnt === 16 ? "16+ units" : cnt + " units") + '</span>' +
-                '<span class="seg-sub">' + pct + '% off</span>' +
+
+          if (curExt === "ceramic") {
+            const cerOpts = [
+              { key: "paint_correction", name: "RUPES Polish", sub: "$" + ht.paint_correction[curSize] + " \u00B7 Swirl removal" },
+              { key: "ceramic_coating", name: "3-8 Yr Ceramic", sub: "$" + ht.ceramic_coating[curSize] + " \u00B7 'The Stack'" }
+            ];
+            $("#ceramicSubGrid").innerHTML = cerOpts.map((co) => (
+              '<button type="button" class="seg-btn ' + (co.key === curCeramicSub ? "is-active" : "") + '" data-cer-sub="' + co.key + '" aria-pressed="' + (co.key === curCeramicSub) + '">' +
+                '<span class="seg-main">' + co.name + '</span>' +
+                '<span class="seg-sub">' + co.sub + '</span>' +
               '</button>'
-            );
-          }).join("");
-          $$("[data-fleet-cnt]").forEach((b) => b.addEventListener("click", () => {
-            curFleetCount = Number(b.getAttribute("data-fleet-cnt"));
+            )).join("");
+            $$("[data-cer-sub]").forEach((b) => b.addEventListener("click", () => {
+              curCeramicSub = b.getAttribute("data-cer-sub");
+              renderCalculator();
+            }));
+          }
+
+          let incHeading = "Included in your detail:";
+          let incItems = [];
+          if (curPlan === "none") {
+            incHeading = curExt === "wash_clay_seal"
+              ? "Included in Wash, Clay & Paint Sealant:"
+              : "Included in Paint Correction & Ceramic:";
+            incItems = INCLUDED_BY_SERVICE[curExt] || INCLUDED_BY_SERVICE.ceramic;
+          } else if (curExt === "none") {
+            incHeading = "Included in every interior detail:";
+            incItems = INCLUDED_BY_SERVICE.interior;
+          } else {
+            incHeading = "Included in Interior + Exterior:";
+            incItems = [
+              INCLUDED_BY_SERVICE.interior[0],
+              INCLUDED_BY_SERVICE.interior[1],
+              INCLUDED_BY_SERVICE[curExt][0],
+              INCLUDED_BY_SERVICE[curExt][1]
+            ];
+          }
+          $("#includedHeading").textContent = incHeading;
+          $("#includedList").innerHTML = incItems.map((txt) => (
+            '<li><span class="inc-check" aria-hidden="true">&#10003;</span><span>' + txt + '</span></li>'
+          )).join("");
+
+          const activePlan = planOpts.find((p) => p.key === curPlan) || planOpts[0];
+          const wasEl = $("#bigPriceWas");
+          if (curPlan === "none") {
+            animateBigPrice(htPrice);
+            $("#bigPriceUnit").textContent = "complete package";
+            wasEl.style.display = "none";
+            $("#savingsAnchor").textContent = (curExt === "wash_clay_seal"
+              ? "Includes spot-free wash, iron decon, clay bar & polymer UV sealant"
+              : "Includes iron wash, clay bar, RUPES polish & 60-minute drive-ready cure") + " \u00B7 $0 due today.";
+            $("#estimateLines").innerHTML =
+              '<div class="est-line"><span>' + (shortNames[sObj.id] || sObj.label) + ' ' + htPkg.label + '</span><span>$' + htPrice + '</span></div>';
+          } else if (isHighTicketExt) {
+            const interiorNet = Math.max(79, intBase - activePlan.disc);
+            const firstVisitTotal = interiorNet + htPrice;
+            const grossTotal = intBase + htPrice;
+            animateBigPrice(firstVisitTotal);
+            $("#bigPriceUnit").textContent = "first visit";
+            if (activePlan.disc > 0) {
+              wasEl.style.display = "inline";
+              wasEl.textContent = "$" + grossTotal;
+            } else {
+              wasEl.style.display = "none";
+            }
+            $("#savingsAnchor").textContent =
+              "Includes $" + interiorNet + " Interior + $" + htPrice + " " + htPkg.label +
+              (activePlan.disc > 0 ? " \u00B7 Ongoing plan $" + interiorNet + "/visit." : " \u00B7 $0 due today.");
+            $("#estimateLines").innerHTML =
+              '<div class="est-line"><span>' + (shortNames[sObj.id] || sObj.label) + ' interior</span><span>$' + intBase + '</span></div>' +
+              '<div class="est-line"><span>' + htPkg.label + '</span><span>+$' + htPrice + '</span></div>' +
+              (activePlan.disc > 0 ? '<div class="est-line is-discount"><span>' + activePlan.line + '</span><span>-$' + activePlan.disc + '</span></div>' : '');
+          } else {
+            const total = Math.max(79, recGross - activePlan.disc);
+            animateBigPrice(total);
+            $("#bigPriceUnit").textContent = activePlan.disc > 0 ? "per visit" : "total";
+            if (activePlan.disc > 0) {
+              wasEl.style.display = "inline";
+              wasEl.textContent = "$" + recGross;
+            } else {
+              wasEl.style.display = "none";
+            }
+            const annualSave = activePlan.key === "monthly"
+              ? mDisc * 12
+              : activePlan.key === "biMonthly"
+                ? bDisc * 6
+                : activePlan.key === "quarterly"
+                  ? qDisc * 4
+                  : 0;
+            if (curExt === "wash_wax") {
+              $("#savingsAnchor").textContent = activePlan.disc > 0
+                ? "Interior + Exterior Plan \u00B7 Saves $" + annualSave.toLocaleString() + "/yr ($" + activePlan.disc + " off/visit) \u00B7 $0 due today."
+                : "Interior + Wash & Wax \u00B7 $0 due today \u00B7 Save $" + mDisc + "/visit on Every 1 mo.";
+            } else {
+              $("#savingsAnchor").textContent = activePlan.disc > 0
+                ? "Saves $" + annualSave.toLocaleString() + "/yr vs. one-time visits \u00B7 $0 due today."
+                : "$0 due today \u00B7 Save $" + mDisc + "/visit on Every 1 mo.";
+            }
+            const lines = [
+              '<div class="est-line"><span>' + (shortNames[sObj.id] || sObj.label) + ' full interior</span><span>$' + intBase + '</span></div>'
+            ];
+            if (curExt === "wash_wax") {
+              lines.push('<div class="est-line"><span>Exterior Wash &amp; Wax Plan</span><span>+$' + extWaxUsd + '</span></div>');
+            }
+            if (activePlan.disc > 0) {
+              lines.push('<div class="est-line is-discount"><span>' + activePlan.line + '</span><span>-$' + activePlan.disc + '</span></div>');
+            }
+            $("#estimateLines").innerHTML = lines.join("");
+          }
+        } else {
+          $("#serviceHint").textContent = "Mixed-fleet yard walkthrough, quote & monthly invoicing";
+
+          $("#fleetScopeGrid").innerHTML = FLEET_SCOPES.map((fs) => (
+            '<button type="button" class="seg-btn ' + (fs.key === curFleetScope ? "is-active" : "") + '" data-fleet-scope="' + fs.key + '" aria-pressed="' + (fs.key === curFleetScope) + '">' +
+              '<span class="seg-main">' + fs.name + '</span>' +
+              '<span class="seg-sub">' + fs.sub + '</span>' +
+            '</button>'
+          )).join("");
+          $$("[data-fleet-scope]").forEach((b) => b.addEventListener("click", () => {
+            curFleetScope = b.getAttribute("data-fleet-scope");
             renderCalculator();
           }));
-          const pct = curFleetCount >= 15 ? 22 : 15;
-          const gross = sObj.interiorBaseUsd * curFleetCount;
-          const saved = Math.round(gross * (pct / 100));
-          const total = gross - saved;
-          animateBigPrice(total);
-          $("#bigPriceUnit").textContent = "fleet visit (" + curFleetCount + " vehicles)";
-          $("#bigPriceWas").style.display = "inline";
-          $("#bigPriceWas").textContent = "$" + gross;
-          $("#savingsAnchor").textContent = "Saves $" + saved.toLocaleString() + " per fleet visit (" + pct + "% commercial volume tier).";
+
+          $("#fleetCadenceGrid").innerHTML = FLEET_CADENCES.map((fc) => (
+            '<button type="button" class="seg-btn ' + (fc.key === curFleetCadence ? "is-active" : "") + '" data-fleet-cad="' + fc.key + '" aria-pressed="' + (fc.key === curFleetCadence) + '">' +
+              '<span class="seg-main">' + fc.name + '</span>' +
+              '<span class="seg-sub">' + fc.sub + '</span>' +
+            '</button>'
+          )).join("");
+          $$("[data-fleet-cad]").forEach((b) => b.addEventListener("click", () => {
+            curFleetCadence = b.getAttribute("data-fleet-cad");
+            renderCalculator();
+          }));
+
+          $("#includedHeading").textContent = "Included in Commercial Fleet Detailing:";
+          $("#includedList").innerHTML = INCLUDED_BY_SERVICE.fleet.map((txt) => (
+            '<li><span class="inc-check" aria-hidden="true">&#10003;</span><span>' + txt + '</span></li>'
+          )).join("");
+
+          const fd = pricing.fleetDiscounts || { tier_5_14: 15, tier_15_50: 22 };
+          const pctMid = Number(fd.tier_5_14 || 15);
+          const pctHigh = Number(fd.tier_15_50 || 22);
+          const sed = pricing.sizes.find((s) => s.id === "sedan") || pricing.sizes[0];
+          const mid = pricing.sizes.find((s) => s.id === "suv_truck") || pricing.sizes[1];
+          const lg = pricing.sizes.find((s) => s.id === "large_3row") || pricing.sizes[2];
+
+          const discVal = (base, pct) => Math.round(Number(base) * (1 - pct / 100));
+          const sedBase = curFleetScope === "both" ? sed.interiorBaseUsd + sed.exteriorAddOnUsd : curFleetScope === "exterior" ? sed.exteriorAddOnUsd : sed.interiorBaseUsd;
+          const midBase = curFleetScope === "both" ? mid.interiorBaseUsd + mid.exteriorAddOnUsd : curFleetScope === "exterior" ? mid.exteriorAddOnUsd : mid.interiorBaseUsd;
+          const lgBase = curFleetScope === "both" ? lg.interiorBaseUsd + lg.exteriorAddOnUsd : curFleetScope === "exterior" ? lg.exteriorAddOnUsd : lg.interiorBaseUsd;
+          const regPrefix = curFleetScope === "exterior" ? "base $" : "reg. $";
+
+          const rateRows = [
+            { label: "Coupes &amp; Sedans", reg: regPrefix + sedBase, t1: "$" + discVal(sedBase, pctMid) + "/unit", t2: "$" + discVal(sedBase, pctHigh) + "/unit" },
+            { label: "Mid-SUVs &amp; Pickups", reg: regPrefix + midBase, t1: "$" + discVal(midBase, pctMid) + "/unit", t2: "$" + discVal(midBase, pctHigh) + "/unit" },
+            { label: "3-Row, Vans &amp; Heavy-Duty", reg: regPrefix + lgBase, t1: "$" + discVal(lgBase, pctMid) + "/unit", t2: "$" + discVal(lgBase, pctHigh) + "/unit" }
+          ];
+          if (curFleetScope !== "exterior") {
+            const extMinMid = discVal(sed.exteriorAddOnUsd, pctMid);
+            const extMaxMid = discVal(lg.exteriorAddOnUsd, pctMid);
+            const extMinHigh = discVal(sed.exteriorAddOnUsd, pctHigh);
+            const extMaxHigh = discVal(lg.exteriorAddOnUsd, pctHigh);
+            rateRows.push({
+              label: curFleetScope === "both" ? "Interior + Exterior Combined" : "Exterior Wash &amp; Wax Add-On",
+              reg: curFleetScope === "both" ? "included above" : "optional",
+              t1: curFleetScope === "both" ? "Included" : "+$" + extMinMid + " to $" + extMaxMid,
+              t2: curFleetScope === "both" ? "Included" : "+$" + extMinHigh + " to $" + extMaxHigh
+            });
+          }
+
+          const scopeObj = FLEET_SCOPES.find((s) => s.key === curFleetScope) || FLEET_SCOPES[0];
+          const cadObj = FLEET_CADENCES.find((c) => c.key === curFleetCadence) || FLEET_CADENCES[1];
+          $("#fleetTierHint").textContent = scopeObj.name + " \u00B7 " + pctMid + "% off 5 to 14 \u00B7 " + pctHigh + "% off 15+";
+          $("#fleetRateTable").innerHTML =
+            '<div class="fleet-rate-head" role="row">' +
+              '<span role="columnheader">Vehicle type</span>' +
+              '<span role="columnheader">5 to 14 (' + pctMid + '% off)</span>' +
+              '<span role="columnheader">15+ (' + pctHigh + '% off)</span>' +
+            '</div>' +
+            rateRows.map((r) => (
+              '<div class="fleet-rate-row" role="row">' +
+                '<span class="fleet-rate-type" role="cell">' + r.label + '<small>' + r.reg + '</small></span>' +
+                '<span class="fleet-rate-val" role="cell">' + r.t1 + '</span>' +
+                '<span class="fleet-rate-val is-best" role="cell">' + r.t2 + '</span>' +
+              '</div>'
+            )).join("");
+
+          if (priceRaf) {
+            cancelAnimationFrame(priceRaf);
+            priceRaf = 0;
+          }
+          displayedPrice = null;
+          $("#bigPrice").textContent = pctMid + "% to " + pctHigh + "%";
+          $("#bigPriceUnit").textContent = "off standard rates";
+          $("#bigPriceWas").style.display = "none";
+          $("#savingsAnchor").textContent = scopeObj.name + " (" + cadObj.name + ") \u00B7 Schedule an on-site quote ($0 today).";
           $("#estimateLines").innerHTML =
-            '<div class="est-line"><span>' + curFleetCount + 'x ' + (shortNames[sObj.id] || sObj.label) + ' on-site reset</span><span>$' + gross + '</span></div>' +
-            '<div class="est-line is-discount"><span>Commercial fleet ' + pct + '% volume discount</span><span>-$' + saved + '</span></div>';
-        }
-        if (curService !== "ceramic_coating") {
-          $("#planGrid").style.gridTemplateColumns = "";
+            '<div class="est-line"><span>' + scopeObj.name + ' (' + cadObj.name + ')</span><span>' + pctMid + '% to ' + pctHigh + '% off</span></div>' +
+            '<div class="est-line"><span>On-site fleet walk &amp; itemized quote</span><span>$0 today</span></div>';
         }
       }
 
-      $("#btnExterior").addEventListener("click", () => {
-        addExt = !addExt;
+      function applyQuickPickService(svc) {
+        if (svc === "fleet") {
+          curMode = "fleet";
+        } else {
+          curMode = "personal";
+          if (svc === "interior") {
+            curPlan = "monthly";
+            curExt = "none";
+          } else if (svc === "wash_wax") {
+            if (curPlan === "none") curPlan = "monthly";
+            curExt = "wash_wax";
+          } else if (svc === "wash_clay_seal") {
+            curExt = "wash_clay_seal";
+          } else if (svc === "ceramic_coating") {
+            curExt = "ceramic";
+            curCeramicSub = "ceramic_coating";
+          }
+        }
         renderCalculator();
-      });
+      }
 
       /* Service Menu & City Quick-Pick Jumpers */
       $$("[data-pick-service]").forEach((lnk) => {
         lnk.addEventListener("click", () => {
           const svc = lnk.getAttribute("data-pick-service");
           if (svc) {
-            curService = svc;
-            renderCalculator();
+            applyQuickPickService(svc);
           }
         });
       });
@@ -3164,8 +3444,7 @@
           const jumpBtn = $("#btnModalBookThis");
           if (jumpBtn) {
             jumpBtn.addEventListener("click", () => {
-              curService = item.service;
-              renderCalculator();
+              applyQuickPickService(item.service);
               closeOsModal();
               $("#direct-book").scrollIntoView({ behavior: "smooth" });
             });
@@ -3219,7 +3498,7 @@
         }
         if (!vehicleMakeModel) {
           status.className = "status-msg is-err";
-          status.textContent = curService === "fleet"
+          status.textContent = curMode === "fleet"
             ? "Please enter your company name for fleet scheduling."
             : "Please enter your vehicle year, make, and model (e.g. 2015 Ford F-150).";
           return;
@@ -3238,16 +3517,23 @@
         btn.textContent = "Locking in your time...";
         status.className = "status-msg";
 
+        const isPersonalExtOnly = curMode === "personal" && curPlan === "none";
         const track =
-          curService === "interior"
-            ? "RESIDENTIAL_MAINTENANCE"
-            : curService === "fleet"
-              ? "COMMERCIAL_FLEET"
-              : "HIGH_TICKET";
+          curMode === "fleet"
+            ? "COMMERCIAL_FLEET"
+            : isPersonalExtOnly
+              ? "HIGH_TICKET"
+              : "RESIDENTIAL_MAINTENANCE";
         const highTicketKey =
-          curService === "wash_clay_seal"
+          curExt === "wash_clay_seal"
             ? "wash_clay_seal"
             : curCeramicSub;
+        const combinedHighTicketKey =
+          curMode === "personal" && curPlan !== "none" && (curExt === "wash_clay_seal" || curExt === "ceramic")
+            ? highTicketKey
+            : "";
+        const scopeObj = FLEET_SCOPES.find((s) => s.key === curFleetScope) || FLEET_SCOPES[0];
+        const cadObj = FLEET_CADENCES.find((c) => c.key === curFleetCadence) || FLEET_CADENCES[1];
 
         try {
           const res = await fetch(API, {
@@ -3266,10 +3552,15 @@
               slotWindow: $("#fSlot").value,
               track: track,
               vehicleSize: curSize,
-              addExterior: curService === "interior" ? addExt : false,
-              planKey: curPlan,
+              addExterior: curMode === "personal" && curPlan !== "none" && curExt === "wash_wax",
+              planKey: curPlan === "none" ? "oneTime" : curPlan,
               highTicketKey: highTicketKey,
+              combinedHighTicketKey: combinedHighTicketKey,
               fleetCount: curFleetCount,
+              onSiteFleetQuote: curMode === "fleet",
+              fleetScopeLabel: curMode === "fleet" ? scopeObj.name : "",
+              fleetCadenceLabel: curMode === "fleet" ? cadObj.name : "",
+              notes: curMode === "fleet" ? ($("#fFleetMix") ? $("#fFleetMix").value.trim() : "") : "",
               source: "Website Booking Calendar (/orangesky)"
             })
           });
@@ -3297,21 +3588,26 @@
             time: String(bk.slotTime || selectedSlotTime),
             plan: String(bk.planLabel || ""),
             price: String(bk.visitPriceUsd || ""),
-            ext: addExt ? "1" : "0"
+            ext: curMode === "personal" && curExt !== "none" ? "1" : "0"
           }).toString();
 
           const gcalHref = data.googleCalendarUrl || "#direct-book";
           const icsHref = data.icsDownloadUrl || ("/api/orangesky-calendar.ics?bookingId=" + encodeURIComponent(bk.id || ""));
 
+          const isFleetQuote = bk.track === "COMMERCIAL_FLEET" && (Number(bk.visitPriceUsd || 0) === 0 || curMode === "fleet");
+          const detailLine = isFleetQuote
+            ? ("Reserved <strong>" + String(bk.slotWindow || "").replace(/[<>&"]/g, "") + "</strong> with <strong>" + vanAssigned + "</strong> for your on-site fleet walk &amp; custom quote (<strong>" + String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + " &middot; " + String(bk.offerSummary || "").replace(/[<>&"]/g, "") + "</strong>, $0 today).")
+            : ("Reserved <strong>" + String(bk.slotWindow || "").replace(/[<>&"]/g, "") + "</strong> with <strong>" + vanAssigned + "</strong> for your " + String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + " ($" + bk.visitPriceUsd + " &middot; " + String(bk.offerSummary || "").replace(/[<>&"]/g, "") + " &middot; " + String(bk.planLabel || "").replace(/[<>&"]/g, "") + ", $0 charged today).");
+          const bulletLines = isFleetQuote
+            ? ("&bull; Synced to Orange Sky CRM so Adam &amp; the crew can send your itemized fleet quote &amp; invoice after walking the vehicles.<br/>&bull; Zero water spigot or power outlet needed (100-gal spot-free DI water onboard).")
+            : ("&bull; Synced to Orange Sky CRM &amp; Dispatch Board.<br/>&bull; Zero water spigot or power outlet needed (100-gal spot-free DI water onboard).");
+
           status.className = "status-msg is-ok";
           status.innerHTML =
             "<strong>Confirmed on Orange Sky's calendar for " + cleanCust.replace(/[<>&"]/g, "") + ":</strong><br/>" +
-            "Reserved <strong>" + String(bk.slotWindow || "").replace(/[<>&"]/g, "") + "</strong> with <strong>" + vanAssigned + "</strong> for your " +
-            String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + " ($" + bk.visitPriceUsd +
-            " &middot; " + String(bk.planLabel || "").replace(/[<>&"]/g, "") + ", $0 charged today)." +
+            detailLine +
             "<div style='margin-top:8px;font-size:0.83rem;line-height:1.45;opacity:0.94;'>" +
-            "&bull; Synced to Orange Sky CRM &amp; Dispatch Board.<br/>" +
-            "&bull; Zero water spigot or power outlet needed (100-gal spot-free DI water onboard).</div>" +
+            bulletLines + "</div>" +
             "<div style='margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;'>" +
             "<a href='" + gcalHref.replace(/'/g, "%27") + "' target='_blank' rel='noopener noreferrer' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#14532D;color:#FFFFFF;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Add to Google Calendar</a>" +
             "<a href='" + icsHref.replace(/'/g, "%27") + "' download='orange-sky-detailing.ics' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#FFFFFF;color:#14532D;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Apple / Outlook (.ics)</a>" +
@@ -3322,7 +3618,9 @@
           status.textContent = (err && err.message) ? err.message : "Could not reach the booking calendar right now. Please call or text (480) 452-4139.";
         } finally {
           btn.disabled = false;
-          btn.textContent = "Book Driveway Time ($0 Today)";
+          btn.textContent = curMode === "fleet"
+            ? "Schedule On-Site Fleet Quote ($0 Today)"
+            : "Book Driveway Time ($0 Today)";
           renderCalculator();
         }
       });
@@ -3332,11 +3630,14 @@
 
       let displayedPrice = null;
       let priceRaf = 0;
+      function formatUsd(n) {
+        return "$" + Number(n).toLocaleString("en-US");
+      }
       function animateBigPrice(target) {
         const el = $("#bigPrice");
         if (displayedPrice === null || displayedPrice === target) {
           displayedPrice = target;
-          el.textContent = "$" + target;
+          el.textContent = formatUsd(target);
           return;
         }
         const start = displayedPrice;
@@ -3349,12 +3650,12 @@
           const p = Math.min(1, (now - t0) / dur);
           const eased = 1 - Math.pow(1 - p, 3);
           const cur = Math.round(start + (target - start) * eased);
-          el.textContent = "$" + cur;
+          el.textContent = formatUsd(cur);
           if (p < 1) {
             priceRaf = requestAnimationFrame(step);
           } else {
             displayedPrice = target;
-            el.textContent = "$" + target;
+            el.textContent = formatUsd(target);
           }
         }
         priceRaf = requestAnimationFrame(step);
