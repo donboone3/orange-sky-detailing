@@ -17,11 +17,37 @@ function formatDayShort(iso) {
   return DAYS[d.getUTCDay()] + ", " + MONS[d.getUTCMonth()] + " " + d.getUTCDate();
 }
 
-function defaultWorkingDates() {
-  const phx = new Date(Date.now() - 7 * 3600000);
+function defaultWorkingDates(tz) {
+  let y0;
+  let m0;
+  let d0;
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz && tz !== "Local" ? tz : undefined,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+      .format(new Date())
+      .split("-")
+      .map(Number);
+    if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+      y0 = parts[0];
+      m0 = parts[1] - 1;
+      d0 = parts[2];
+    }
+  } catch {
+    // Fallback below
+  }
+  if (y0 === undefined) {
+    const localNow = new Date();
+    y0 = localNow.getFullYear();
+    m0 = localNow.getMonth();
+    d0 = localNow.getDate();
+  }
   const out = [];
   for (let i = 1; i <= 10 && out.length < 4; i += 1) {
-    const dt = new Date(Date.UTC(phx.getUTCFullYear(), phx.getUTCMonth(), phx.getUTCDate() + i, 12, 0, 0));
+    const dt = new Date(Date.UTC(y0, m0, d0 + i, 12, 0, 0));
     if (dt.getUTCDay() === 0) continue;
     const iso =
       dt.getUTCFullYear() +
@@ -124,9 +150,15 @@ export default async function handler(req, res) {
     : q
       ? defaultAddOnsForTitle(q.serviceTitle, q.amountUsd)
       : [];
+  const clientTz = String(
+    req.headers["x-vercel-ip-timezone"] ||
+      req.headers["cf-timezone"] ||
+      sp.get("tz") ||
+      ""
+  ).trim();
   const rawDates = quotePayload && Array.isArray(quotePayload.suggestedDates) && quotePayload.suggestedDates.length
     ? quotePayload.suggestedDates
-    : defaultWorkingDates().map((d) => d.iso);
+    : defaultWorkingDates(clientTz).map((d) => d.iso);
   const dateChips = quotePayload && Array.isArray(quotePayload.suggestedDateChips) && quotePayload.suggestedDateChips.length
     ? quotePayload.suggestedDateChips
     : rawDates.map((iso) => ({ iso, label: formatDayShort(iso) }));

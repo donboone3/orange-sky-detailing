@@ -9,11 +9,44 @@ function setCors(res) {
   res.setHeader("Cache-Control", "no-store, must-revalidate");
 }
 
-function buildFallbackState() {
-  const now = new Date(Date.now() - 7 * 3600000);
-  const y0 = now.getUTCFullYear();
-  const m0 = now.getUTCMonth();
-  const d0 = now.getUTCDate();
+function resolveRequestTimezone(req, body) {
+  const candidate = String(
+    body?.clientTimeZone ||
+      req?.headers?.["x-vercel-ip-timezone"] ||
+      req?.headers?.["cf-timezone"] ||
+      ""
+  ).trim();
+  if (candidate) return candidate;
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
+  } catch {
+    return "Local";
+  }
+}
+
+function getYmdForTimezone(tz) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz && tz !== "Local" ? tz : undefined,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+      .format(new Date())
+      .split("-")
+      .map(Number);
+    if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+      return [parts[0], parts[1] - 1, parts[2]];
+    }
+  } catch {
+    // Fallback to runtime local date
+  }
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth(), now.getDate()];
+}
+
+function buildFallbackState(tz) {
+  const [y0, m0, d0] = getYmdForTimezone(tz);
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const SLOT_DEFS = [
@@ -70,7 +103,7 @@ function buildFallbackState() {
       fleetDiscounts: { tier_5_14: 15, tier_15_50: 22 },
     },
     bookings: [],
-    calendar: { timezone: "America/Phoenix", days },
+    calendar: { timezone: tz || "Local", days },
   };
 }
 
@@ -103,11 +136,13 @@ export default async function handler(req, res) {
     }
   }
 
+  const clientTz = resolveRequestTimezone(req, parsedBody);
   const init = {
     method: req.method || "GET",
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
+      ...(clientTz && clientTz !== "Local" ? { "cf-timezone": clientTz } : {}),
     },
     ...(req.method === "POST" ? { body: JSON.stringify(parsedBody) } : {}),
   };
@@ -154,7 +189,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const fallback = buildFallbackState();
+  const fallback = buildFallbackState(clientTz);
   if (req.method === "POST" && parsedBody.action === "create_booking") {
     const cleanName = String(parsedBody.customerName || "Valued Customer").trim();
     return res.status(200).json({
