@@ -1,0 +1,10 @@
+{
+  "name": "orange-sky-detailing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone production website & live CRM booking calendar for Orange Sky Detailing (Scottsdale & Phoenix Metro, AZ)",
+  "engines": {
+    "node": ">=20"
+  }
+}
