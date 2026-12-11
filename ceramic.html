@@ -567,8 +567,8 @@
         e.preventDefault();
         const btn = $("#btnCerSubmit");
         btn.disabled = true;
-        btn.textContent = "Locking In Calendar Date...";
-        setStatus("loading", "Reserving your morning ceramic slot on Adam's dispatch calendar...");
+        btn.textContent = "Saving Appointment...";
+        setStatus("loading", "Saving your morning ceramic appointment...");
         const selOpt = $("#cSlot").selectedOptions && $("#cSlot").selectedOptions[0];
         const bDate = (selOpt && selOpt.dataset && selOpt.dataset.date) || "";
         const bTime = (selOpt && selOpt.dataset && selOpt.dataset.time) || "08:00";

@@ -102,7 +102,7 @@
             "name": "How does online calendar booking and rescheduling work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pick any open Monday-Saturday arrival window on our live 2-van booking calendar above. Your time goes straight onto Adam and Brian's dispatch board with Google and Apple Calendar invites, and you can move your window anytime with zero fees."
+              "text": "Pick any open Monday-Saturday arrival window on our booking calendar above. Your time goes straight onto our schedule with Google and Apple Calendar invites, and you can move your window anytime with zero fees."
             }
           }
         ]
@@ -2598,7 +2598,7 @@
                 <span class="faq-icon" aria-hidden="true">+</span>
               </summary>
               <div class="faq-answer">
-                Pick any open Monday through Saturday arrival window on our live 2-van booking calendar above. Your time goes straight onto Adam and Brian's dispatch calendar with instant Google, Apple, and Outlook calendar invites, and you can reschedule anytime with zero fees.
+                Pick any open Monday through Saturday arrival window on our booking calendar above. Your time goes straight onto our schedule with instant Google, Apple, and Outlook calendar invites, and you can reschedule anytime with zero fees.
               </div>
             </details>
           </div>
@@ -3596,22 +3596,20 @@
 
           const isFleetQuote = bk.track === "COMMERCIAL_FLEET" && (Number(bk.visitPriceUsd || 0) === 0 || curMode === "fleet");
           const detailLine = isFleetQuote
-            ? ("Reserved <strong>" + String(bk.slotWindow || "").replace(/[<>&"]/g, "") + "</strong> with <strong>" + vanAssigned + "</strong> for your on-site fleet walk &amp; custom quote (<strong>" + String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + " &middot; " + String(bk.offerSummary || "").replace(/[<>&"]/g, "") + "</strong>, $0 today).")
-            : ("Reserved <strong>" + String(bk.slotWindow || "").replace(/[<>&"]/g, "") + "</strong> with <strong>" + vanAssigned + "</strong> for your " + String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + " ($" + bk.visitPriceUsd + " &middot; " + String(bk.offerSummary || "").replace(/[<>&"]/g, "") + " &middot; " + String(bk.planLabel || "").replace(/[<>&"]/g, "") + ", $0 charged today).");
-          const bulletLines = isFleetQuote
-            ? ("&bull; Synced to Orange Sky CRM so Adam &amp; the crew can send your itemized fleet quote &amp; invoice after walking the vehicles.<br/>&bull; Zero water spigot or power outlet needed (100-gal spot-free DI water onboard).")
-            : ("&bull; Synced to Orange Sky CRM &amp; Dispatch Board.<br/>&bull; Zero water spigot or power outlet needed (100-gal spot-free DI water onboard).");
+            ? (String(bk.slotWindow || "").replace(/[<>&"]/g, "") + " · On-site fleet walk & quote (<strong>" + String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + "</strong>, $0 due today).")
+            : (String(bk.slotWindow || "").replace(/[<>&"]/g, "") + " for your " + String(bk.vehicleLabel || "").replace(/[<>&"]/g, "") + " ($" + bk.visitPriceUsd + " · $0 due today).");
+          const bulletLines = "We bring our own spot-free water and quiet power right to your driveway.";
 
           status.className = "status-msg is-ok";
           status.innerHTML =
-            "<strong>Confirmed on Orange Sky's calendar for " + cleanCust.replace(/[<>&"]/g, "") + ":</strong><br/>" +
+            "<strong>You're booked, " + cleanCust.replace(/[<>&"]/g, "") + "!</strong><br/>" +
             detailLine +
             "<div style='margin-top:8px;font-size:0.83rem;line-height:1.45;opacity:0.94;'>" +
             bulletLines + "</div>" +
             "<div style='margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;'>" +
             "<a href='" + gcalHref.replace(/'/g, "%27") + "' target='_blank' rel='noopener noreferrer' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#14532D;color:#FFFFFF;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Add to Google Calendar</a>" +
             "<a href='" + icsHref.replace(/'/g, "%27") + "' download='orange-sky-detailing.ics' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#FFFFFF;color:#14532D;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Apple / Outlook (.ics)</a>" +
-            "<a href='/orangesky-plan?" + planParams.replace(/'/g, "%27") + "' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#FFFFFF;color:#14532D;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Reschedule / Manage Plan</a>" +
+            "<a href='/orangesky-plan?" + planParams.replace(/'/g, "%27") + "' style='min-height:44px;padding:0 13px;border-radius:7px;border:1px solid #14532D;background:#FFFFFF;color:#14532D;font-size:0.81rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;'>Reschedule</a>" +
             "</div>";
         } catch (err) {
           status.className = "status-msg is-err";

@@ -179,7 +179,7 @@ export default async function handler(req, res) {
       const slotWindow = sel.value;
       const opt = sel.selectedOptions && sel.selectedOptions[0];
       btn.disabled = true;
-      btn.textContent = "Updating Crew Calendar...";
+      btn.textContent = "Saving...";
       const res = await fetch("/api/orangesky-sandbox", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -197,7 +197,7 @@ export default async function handler(req, res) {
       btn.textContent = "Save My Next Visit Preferences";
       msg.style.display = "block";
       msg.textContent = res.ok
-        ? "Updated! Adam & Brian's schedule now holds " + slotWindow + " for your " + ST.vehicle + "."
+        ? "Saved! Your next visit is set for " + slotWindow + "."
         : "Saved locally. Call or text (480) 452-4139 anytime for same-day changes.";
     });
     document.getElementById("btnCopyRef").addEventListener("click", async () => {

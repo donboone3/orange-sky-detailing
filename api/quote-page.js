@@ -267,35 +267,34 @@ export default async function handler(req, res) {
           ${inclusions.map((txt) => '<li><span class="inc-chk">&#10003;</span><span>' + escHtml(txt) + '</span></li>').join("")}
         </ul>
 
-        <div id="addonSection" style="display:${addOns.length ? 'block' : 'none'};">
+        <div id="addonSection" style="display:${addOns.length && !isPayFocus && q.status !== 'PAID' ? 'block' : 'none'};">
           <span class="sec-lbl">Optional Savings &amp; Add-Ons</span>
           <div class="addons" id="addonWrap"></div>
         </div>
 
-        <div id="approvedWrap" class="ok-card" style="display:${q.status === 'APPROVED' || isPayFocus ? 'flex' : 'none'};">
-          <h2 id="approvedTitle">${isPayFocus ? 'Walk-Around Complete · Ready to Pay' : "You're Locked In, " + escHtml(cleanCust.split(' ')[0] || 'there') + "!"}</h2>
+        <div id="approvedWrap" class="ok-card" style="display:${q.status === 'APPROVED' && !isPayFocus ? 'flex' : 'none'};">
+          <h2 id="approvedTitle">You're Locked In, ${escHtml(cleanCust.split(' ')[0] || 'there')}!</h2>
           <div class="ok-meta" id="approvedMeta">${escHtml(q.preferredDate ? formatDayShort(q.preferredDate) : '')}${baseAmtNum > 0 ? ' · $' + baseAmtNum.toLocaleString() : ' · Custom Fleet Quote'}</div>
           <div class="cta-row">
             <a id="gcalLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noreferrer" class="btn-dark">Add to Calendar</a>
             <a href="sms:+14804524139?&body=${encodeURIComponent('Hi Adam, checking in on Estimate ' + q.quoteNumber + '!')}" class="btn-dark">Text Adam</a>
-            ${paymentUrl && q.status !== 'PAID' && baseAmtNum > 0 ? '<a href="' + escHtml(paymentUrl) + '" target="_blank" rel="noreferrer" class="btn-primary" style="width:auto;min-height:46px;padding:0 16px;" id="payNowBtn">Pay via Square Checkout</a>' : ''}
+            ${paymentUrl && q.status !== 'PAID' && baseAmtNum > 0 ? '<a href="' + escHtml(paymentUrl) + '" target="_blank" rel="noreferrer" class="btn-primary" style="width:auto;min-height:46px;padding:0 16px;" id="payNowBtn">Pay via Square</a>' : ''}
           </div>
         </div>
 
         <form id="onsitePayForm" class="pay-card" style="display:${(q.status === 'APPROVED' || isPayFocus) && q.status !== 'PAID' && baseAmtNum > 0 ? 'flex' : 'none'};">
           <div class="pay-top">
             <div>
-              <span class="kicker">ONSITE MOBILE CHECKOUT</span>
-              <h2 style="font-size:17px;font-weight:800;color:#16100B;margin-top:2px;">Pay Onsite By Card After Your Walk-Around</h2>
+              <h2 style="font-size:18px;font-weight:800;color:#16100B;">Pay by Card</h2>
             </div>
             <div style="font-size:20px;font-weight:800;color:#16100B;" id="onsiteTotalDisp">$${baseAmtNum.toLocaleString()}</div>
           </div>
           <div>
-            <span class="sec-lbl">Optional Crew Tip</span>
+            <span class="sec-lbl">Add a tip for your tech (optional)</span>
             <div class="chip-row" id="tipRow">
-              <button type="button" class="chip-btn is-on" data-tip="0">No Tip ($0)</button>
-              <button type="button" class="chip-btn" data-tip="20">+$20 Crew Tip</button>
-              <button type="button" class="chip-btn" data-tip="40">+$40 Crew Tip</button>
+              <button type="button" class="chip-btn is-on" data-tip="0">No tip</button>
+              <button type="button" class="chip-btn" data-tip="20">+$20</button>
+              <button type="button" class="chip-btn" data-tip="40">+$40</button>
             </div>
           </div>
           <div class="pay-grid">
@@ -317,14 +316,14 @@ export default async function handler(req, res) {
             </div>
           </div>
           <div class="err" id="payErrBox" role="alert"></div>
-          <button type="submit" class="btn-primary" id="btnPayOnsite">Pay $${baseAmtNum.toLocaleString()} Now</button>
+          <button type="submit" class="btn-primary" id="btnPayOnsite">Pay $${baseAmtNum.toLocaleString()}</button>
         </form>
 
         <div id="paidReceiptWrap" class="ok-card" style="display:${q.status === 'PAID' ? 'flex' : 'none'};">
           <h2>Paid in Full · Thank You!</h2>
-          <div class="ok-meta" id="paidReceiptMeta">$${baseAmtNum.toLocaleString()} paid onsite · Receipt logged &amp; 5-star Google review invite sent.</div>
+          <div class="ok-meta" id="paidReceiptMeta">$${baseAmtNum.toLocaleString()} paid. Love how your vehicle turned out? A quick Google review helps our local crew a ton.</div>
           <div class="cta-row">
-            <a href="https://www.google.com/maps/search/?api=1&query=Orange+Sky+Detailing+Scottsdale+AZ" target="_blank" rel="noreferrer" class="btn-primary" style="width:auto;min-height:46px;padding:0 16px;">Leave a 5-Star Google Review</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Orange+Sky+Detailing+Scottsdale+AZ" target="_blank" rel="noreferrer" class="btn-primary" style="width:auto;min-height:46px;padding:0 16px;">Leave a Google Review</a>
             <a href="sms:+14804524139" class="btn-dark">Text Adam</a>
           </div>
         </div>
@@ -537,7 +536,7 @@ export default async function handler(req, res) {
         const od = document.getElementById("onsiteTotalDisp");
         const bp = document.getElementById("btnPayOnsite");
         if (od) od.textContent = "$" + due.toLocaleString();
-        if (bp && !bp.disabled) bp.textContent = "Pay $" + due.toLocaleString() + " Now";
+        if (bp && !bp.disabled) bp.textContent = "Pay $" + due.toLocaleString();
       }
       if (tipRow) {
         tipRow.querySelectorAll("[data-tip]").forEach((btn) => {
@@ -578,12 +577,14 @@ export default async function handler(req, res) {
             const okWrap = document.getElementById("approvedWrap");
             if (okWrap) okWrap.style.display = "none";
             onsiteForm.style.display = "none";
+            const addonSec = document.getElementById("addonSection");
+            if (addonSec) addonSec.style.display = "none";
             const paidWrap = document.getElementById("paidReceiptWrap");
             const paidMeta = document.getElementById("paidReceiptMeta");
             const last4 = cardNum.replace(/\D/g, "").slice(-4) || "4242";
             const paidTotal = Number((data.quote && data.quote.amountUsd) || (calcTotal() + tipUsd));
             if (paidMeta) {
-              paidMeta.textContent = "$" + paidTotal.toLocaleString() + " paid onsite (Card ending in " + last4 + ") · Receipt logged & 5-star Google review sequence scheduled.";
+              paidMeta.textContent = "$" + paidTotal.toLocaleString() + " paid (Card ending in " + last4 + "). Love how your vehicle turned out? A quick Google review helps our local crew a ton.";
             }
             if (paidWrap) paidWrap.style.display = "flex";
           } catch (err) {
