@@ -571,7 +571,7 @@
     .hero-bottom-bar {
       position: relative;
       z-index: 2;
-      background: rgba(20, 14, 10, 0.9);
+      background: rgba(20, 14, 10, 0.92);
       border-top: 1px solid rgba(255, 255, 255, 0.18);
       border-bottom: 1px solid rgba(240, 105, 35, 0.3);
       padding: 20px 0;
@@ -583,12 +583,46 @@
       align-items: center;
     }
     .hero-bottom-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       padding-right: 20px;
       border-right: 1px solid rgba(255, 255, 255, 0.16);
+      min-width: 0;
     }
     .hero-bottom-item:last-child {
       padding-right: 0;
       border-right: 0;
+    }
+    .hb-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .hb-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(240, 105, 35, 0.16);
+      border: 1px solid rgba(255, 179, 126, 0.34);
+      color: #FFB37E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hb-stat {
+      display: none;
+    }
+    .hb-copy {
+      min-width: 0;
+    }
+    .hb-d {
+      display: inline;
+    }
+    .hb-m {
+      display: none;
     }
     .hero-bottom-title {
       display: block;
@@ -967,12 +1001,29 @@
       gap: 24px;
     }
     .guarantee-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
       padding-right: 20px;
       border-right: 1px solid var(--line);
+      min-width: 0;
     }
     .guarantee-item:last-child {
       padding-right: 0;
       border-right: 0;
+    }
+    .guarantee-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: #FFF2E7;
+      border: 1px solid rgba(179, 64, 10, 0.24);
+      color: var(--copper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
     }
     .guarantee-item strong {
       display: block;
@@ -1893,19 +1944,70 @@
         margin-top: 0;
         padding: 24px 20px;
       }
+      .hero-bottom-bar {
+        padding: 14px 0 16px;
+        background: #160F0B;
+      }
       .hero-bottom-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        align-items: stretch;
       }
-      .hero-bottom-item {
-        padding-right: 0;
-        padding-bottom: 14px;
-        border-right: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      }
+      .hero-bottom-item,
       .hero-bottom-item:last-child {
-        padding-bottom: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 11px 10px;
+        border-right: 0;
         border-bottom: 0;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 179, 126, 0.24);
+        min-width: 0;
+      }
+      .hb-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+      }
+      .hb-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+      }
+      .hb-icon svg {
+        width: 14px;
+        height: 14px;
+      }
+      .hb-stat {
+        display: block;
+        font-size: 0.98rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #FFB37E;
+        white-space: nowrap;
+      }
+      .hb-d {
+        display: none;
+      }
+      .hb-m {
+        display: inline;
+      }
+      .hero-bottom-title {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.2;
+      }
+      .hero-bottom-sub {
+        font-size: 0.71rem;
+        color: #EADCD0;
+        line-height: 1.28;
+        margin-top: 2px;
       }
       .seg-track-3 {
         grid-template-columns: 1fr;
@@ -1947,25 +2049,60 @@
         margin-top: 0;
       }
       .u-row,
-      .included-grid,
-      .guarantee-strip {
+      .included-grid {
         grid-template-columns: 1fr;
         gap: 12px;
       }
-      .guarantee-item {
-        padding-right: 0;
-        padding-bottom: 14px;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
+      .guarantee-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 18px;
+        padding-top: 0;
       }
+      .guarantee-item,
       .guarantee-item:last-child {
-        padding-bottom: 0;
+        padding: 14px 15px;
+        border-right: 0;
         border-bottom: 0;
+        background: var(--white);
+        border: 1px solid var(--line-warm);
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(24, 16, 11, 0.04);
+      }
+      .menu-list {
+        border-top: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .menu-row {
+        background: var(--white);
+        border: 1px solid var(--line-warm);
+        border-radius: 14px;
+        padding: 16px;
+        gap: 10px;
+        box-shadow: 0 6px 18px rgba(24, 16, 11, 0.04);
+      }
+      .menu-right {
+        margin-top: 4px;
+        padding-top: 10px;
+        border-top: 1px solid #EFE5DA;
+        align-items: center;
+      }
+      .menu-row .menu-link {
+        padding: 0 12px;
+        border-radius: 8px;
+        background: #FFF3E8;
+        border: 1px solid rgba(179, 64, 10, 0.28);
+        color: var(--ink);
       }
       .photo-spread,
-      .open-reviews-row,
       .footer-top {
         grid-template-columns: 1fr;
+      }
+      .open-reviews-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-top: 18px;
       }
       .story-point {
         grid-template-columns: 32px 1fr;
@@ -1982,15 +2119,28 @@
         width: 120px;
         height: 126px;
       }
-      .open-review {
-        padding-right: 0;
-        padding-bottom: 22px;
-        border-right: 0;
-        border-bottom: 1px solid var(--line-warm);
-      }
+      .open-review,
       .open-review:last-child {
-        border-bottom: 0;
-        padding-bottom: 0;
+        padding: 16px;
+        border-right: 1px solid var(--line-warm);
+        border-bottom: 1px solid var(--line-warm);
+        background: var(--white);
+        border: 1px solid var(--line-warm);
+        border-radius: 14px;
+      }
+    }
+    @media (max-width: 359px) {
+      .hero-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-bottom-item,
+      .hero-bottom-item:last-child {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+      }
+      .hb-top {
+        width: auto;
       }
     }
   </style>
@@ -2076,16 +2226,40 @@
       <div class="hero-bottom-bar">
         <div class="container hero-bottom-grid">
           <div class="hero-bottom-item hero-anim" style="--d: 340ms;">
-            <strong class="hero-bottom-title">&#9733; 5.0 Stars on Google</strong>
-            <span class="hero-bottom-sub">Across 37 verified Valley customer reviews</span>
+            <div class="hb-top">
+              <span class="hb-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.92 6.26L21.8 9.27l-5 4.87 1.18 6.88L12 17.77l-5.98 3.25L7.2 14.14 2.2 9.27l6.88-1.01L12 2z"/></svg>
+              </span>
+              <span class="hb-stat">5.0 &#9733;</span>
+            </div>
+            <div class="hb-copy">
+              <strong class="hero-bottom-title"><span class="hb-d">&#9733; 5.0 Stars on Google</span><span class="hb-m">Google Rating</span></strong>
+              <span class="hero-bottom-sub"><span class="hb-d">Across 37 verified Valley customer reviews</span><span class="hb-m">37 verified reviews</span></span>
+            </div>
           </div>
           <div class="hero-bottom-item hero-anim" style="--d: 400ms;">
-            <strong class="hero-bottom-title">A+ Accredited With the BBB</strong>
-            <span class="hero-bottom-sub">Owner-operated, uniformed Phoenix crew</span>
+            <div class="hb-top">
+              <span class="hb-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <span class="hb-stat">A+ BBB</span>
+            </div>
+            <div class="hb-copy">
+              <strong class="hero-bottom-title"><span class="hb-d">A+ Accredited With the BBB</span><span class="hb-m">Accredited</span></strong>
+              <span class="hero-bottom-sub"><span class="hb-d">Owner-operated, uniformed Phoenix crew</span><span class="hb-m">Owner-led crew</span></span>
+            </div>
           </div>
           <div class="hero-bottom-item hero-anim" style="--d: 460ms;">
-            <strong class="hero-bottom-title">No Water or Outlet Needed</strong>
-            <span class="hero-bottom-sub">100-gal spot-free water &amp; power onboard at your home</span>
+            <div class="hb-top">
+              <span class="hb-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+              </span>
+              <span class="hb-stat">100 Gal</span>
+            </div>
+            <div class="hb-copy">
+              <strong class="hero-bottom-title"><span class="hb-d">No Water or Outlet Needed</span><span class="hb-m">Water &amp; Power</span></strong>
+              <span class="hero-bottom-sub"><span class="hb-d">100-gal spot-free water &amp; power onboard at your home</span><span class="hb-m">Onboard every van</span></span>
+            </div>
           </div>
         </div>
       </div>
@@ -2275,16 +2449,31 @@
         <!-- Hormozi 3-Pillar Un-Boxed Risk-Reversal Guarantee Strip -->
         <div class="guarantee-strip" aria-label="Booking guarantees">
           <div class="guarantee-item">
-            <strong>Walk-Around Satisfaction Guarantee</strong>
-            <p>Look over your finished car with your lead tech before paying. If any spot was missed, we fix it right there in your driveway.</p>
+            <span class="guarantee-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <strong>Walk-Around Satisfaction Guarantee</strong>
+              <p>Look over your finished car with your lead tech before paying. If any spot was missed, we fix it right there in your driveway.</p>
+            </div>
           </div>
           <div class="guarantee-item">
-            <strong>$0 Due Today to Hold Your Spot</strong>
-            <p>No upfront deposit or credit card hold online. You only pay once the detail is finished and you sign off.</p>
+            <span class="guarantee-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <strong>$0 Due Today to Hold Your Spot</strong>
+              <p>No upfront deposit or credit card hold online. You only pay once the detail is finished and you sign off.</p>
+            </div>
           </div>
           <div class="guarantee-item">
-            <strong>Zero-Contract Monthly Plans</strong>
-            <p>Skip a month, pause anytime, or swap between your truck and your spouse's SUV just by replying to your reminder text.</p>
+            <span class="guarantee-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+            </span>
+            <div>
+              <strong>Zero-Contract Monthly Plans</strong>
+              <p>Skip a month, pause anytime, or swap between your truck and your spouse's SUV just by replying to your reminder text.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -2988,7 +3177,7 @@
 
         const modeTabs = [
           { key: "personal", name: "Personal Vehicle", sub: "Interior, exterior & ceramic plans" },
-          { key: "fleet", name: "Commercial Fleet (5+)", sub: "15% to 22% off \u00B7 On-site quote" }
+          { key: "fleet", name: "Commercial Fleet", sub: "5+ vehicles \u00B7 15% to 22% off" }
         ];
         $("#serviceTypeGrid").innerHTML = modeTabs.map((t) => (
           '<button type="button" class="seg-btn ' + (t.key === curMode ? "is-active" : "") + '" data-mode="' + t.key + '" aria-pressed="' + (t.key === curMode) + '">' +
